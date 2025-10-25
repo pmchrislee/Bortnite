@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Club Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1111d4",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101022",
+              "rarity-rare": "#3b82f6",
+              "rarity-epic": "#a855f7",
+              "rarity-legendary": "#eab308"
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center bg-[#1C1C27]/50 backdrop-blur-sm p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="flex size-12 shrink-0 items-center justify-start text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h1 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Club Shop</h1>
+<div class="flex w-auto items-center justify-end">
+<p class="text-[#EAB308] text-base font-bold leading-normal tracking-[0.015em] shrink-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">workspace_premium</span>
+                    5,250 CP
+                </p>
+</div>
+</header>
+<!-- Featured Items Carousel -->
+<section class="flex flex-col pt-4">
+<h2 class="px-4 pb-2 text-white font-bold text-lg">Featured Club Rewards</h2>
+<div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch p-4 gap-4 pt-0">
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl bg-[#1C1C27] shadow-[0_0_8px_rgba(0,0,0,0.2)] min-w-80 border border-rarity-legendary/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl flex flex-col" data-alt="A futuristic armored outfit with glowing cyan lines, displayed on a mannequin." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCckwwYW4yBSZ8TMhgbrKQx2CokS3--DTTjfBFmGQI326Vuc3kMuNuqpKKwHU5-xVDRzBqrMKq6DVSi0cPEJ-e2jhrBt_C4uoA5auIZNXA8BKsqbjgRhaHYNMQRd64ffNxsQRJ0yHqUt04OixrwyQ1J2Hl31WAab7L-Cz9Pxf_OarOSpif4EJuxaP5LSko-4sCJcxSu_4h9ZbfkQjqPy7nwSP70ViBZRSKamWFtAJ4sjmF-oE3LQtoG5ccvQFhcuMbsKGy3c9I2Hcyw");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-lg font-medium leading-normal">Cosmic Guardian Outfit</p>
+<p class="text-[#9d9db9] text-sm font-normal leading-normal">Limited time legendary exclusive!</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/80 transition-colors">
+<span class="truncate">View Details</span>
+</button>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl bg-[#1C1C27] shadow-[0_0_8px_rgba(0,0,0,0.2)] min-w-80 border border-rarity-epic/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl flex flex-col" data-alt="A sleek, high-tech rifle with purple energy veins." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbO7Lg3aV1iP6mOKMWQpNyqLSOoJ942w8zi7GxqRhSHswaC--6ATDvcBkM7xA-nTvyf8cY_b1fyhQL_sc9ZTwqMCnOdGuB3_Gw5z5a7Gm7IcAGKfDTOwo58I9-4qGY8ZM4g9u7hGauXoBG_nRmTjOdYgegEj1XCsOauTUg3kwWankM1l-baTXrYl0R7OGZtjJEYouDlw3H_Fuvr_CSgAaAUXLyeWUGgTjZluSoc_N5PLamUsE6qLXflQN3_5vhI5uMY9HrVInYV1IZ");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-lg font-medium leading-normal">Plasma Repeater Skin</p>
+<p class="text-[#9d9db9] text-sm font-normal leading-normal">Rare weapon wrap for elite members</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#282839] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#3a3a4e] transition-colors">
+<span class="truncate">View Details</span>
+</button>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl bg-[#1C1C27] shadow-[0_0_8px_rgba(0,0,0,0.2)] min-w-80 border border-rarity-rare/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl flex flex-col" data-alt="A metallic pet collar with a small glowing blue gem." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6MCCtXx0BG422fPnDXG7DijNScQzog2okacXNEnnbjuF_rAlEFhEb4Q7oyRoSF1KMDsjeF45RJWHaFhCC0mqNitFgjzWedteX0R5q2FZB2tI0DGXfHu7FqxsW1IfFnBfUO-IBrSQPxMNrj13xxp6t5BRgPC7JOx1-7ucc1kvThCc4LGFegdSbBnCUytPy0fJuufstiUvWprEnHhSAqAkPyCltL-R3g7f_Ew5snN41sU8z0Z5VkzACubV_768fzlkNRQA2t8hCD-71");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-lg font-medium leading-normal">Astro Pet Collar</p>
+<p class="text-[#9d9db9] text-sm font-normal leading-normal">Show off your companion's style</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#282839] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#3a3a4e] transition-colors">
+<span class="truncate">View Details</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Refresh Timer -->
+<section class="px-4">
+<p class="text-[#9d9db9] text-sm font-normal leading-normal pb-3 pt-1 text-center">Shop refreshes in:</p>
+<div class="flex gap-4">
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-14 grow items-center justify-center rounded-lg px-3 bg-[#282839]">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">06</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-white text-xs font-normal leading-normal uppercase">Days</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-14 grow items-center justify-center rounded-lg px-3 bg-[#282839]">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">18</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-white text-xs font-normal leading-normal uppercase">Hours</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-14 grow items-center justify-center rounded-lg px-3 bg-[#282839]">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">42</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-white text-xs font-normal leading-normal uppercase">Minutes</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-14 grow items-center justify-center rounded-lg px-3 bg-[#282839]">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">09</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-white text-xs font-normal leading-normal uppercase">Seconds</p></div>
+</div>
+</div>
+</section>
+<!-- Filter Chips -->
+<section class="pt-6">
+<div class="flex gap-3 p-4 py-2 overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-5 pr-5 cursor-pointer"><p class="text-white text-sm font-medium leading-normal">All</p></div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#282839] pl-5 pr-5 cursor-pointer hover:bg-[#3a3a4e] transition-colors"><p class="text-white text-sm font-medium leading-normal">Avatar Skins</p></div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#282839] pl-5 pr-5 cursor-pointer hover:bg-[#3a3a4e] transition-colors"><p class="text-white text-sm font-medium leading-normal">Weapon Skins</p></div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#282839] pl-5 pr-5 cursor-pointer hover:bg-[#3a3a4e] transition-colors"><p class="text-white text-sm font-medium leading-normal">Pet Items</p></div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#282839] pl-5 pr-5 cursor-pointer hover:bg-[#3a3a4e] transition-colors"><p class="text-white text-sm font-medium leading-normal">Cosmetics</p></div>
+</div>
+</section>
+<!-- Item Grid -->
+<main class="grid grid-cols-2 gap-4 p-4">
+<div class="flex flex-col gap-2 rounded-xl bg-[#1C1C27] overflow-hidden border border-rarity-epic/50">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="A player avatar wearing a glowing purple and black helmet." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBlEmqu_Gj-Wo2yGyVvHIYplUNlu_27kVkA4riEDEByPHd4E61SLLyn2dCgE6cePQnP8p37o4bviF98mjKVVabqg6ruLj1dtGZcTydR1Z6BDcjOPuOwMV72_ktp-Raj4b0VjnmlOWRoV_5mZ0gPx68QuUbTcRiYwoG3vGslwFSFqqD1L-Nrq1yujckzh3UPALBxADf1g9LdcTuExQ96xHA-dmtfLIWVhEftbcsMhAxPpxhhzMnASzEWExW9pjBqxQkr9cdof0rCOeW_");'></div>
+<div class="flex flex-col p-3 pt-0">
+<p class="text-white text-base font-medium leading-normal truncate">Void Walker Helmet</p>
+<div class="flex items-center justify-between mt-1">
+<p class="text-rarity-epic text-sm font-bold">Epic</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-[#EAB308]">workspace_premium</span>
+<p class="text-white text-sm font-bold">2500</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-[#1C1C27] overflow-hidden border border-rarity-rare/50">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="A club banner with a silver wolf emblem." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdQWEyBAcbDTnFqIYu6fo9BJbydU_4k2KSEfs6BF5MYPgZQ8JwXYDQHuO4MRHNuuUJM25B4HhWIolIM3eWzA7YoX5QCKGRz0GVGTKpBdTasPUV6Pi1IB0WRS-DdbRqP_A8PM77GjswK8dbHbva0AFNv5bYaz5sBhaQF1HV4bO_cJ_uTlAeRrh5Du3wyDgohWbKpIWu3oKjqobeEgJNmdotk2tC9IzWu53z9cck6vKMA6nIQEaahuwosm_GOn6QjoNrla9r9CfhF48G");'></div>
+<div class="flex flex-col p-3 pt-0">
+<p class="text-white text-base font-medium leading-normal truncate">Silver Fang Banner</p>
+<div class="flex items-center justify-between mt-1">
+<p class="text-rarity-rare text-sm font-bold">Rare</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-[#EAB308]">workspace_premium</span>
+<p class="text-white text-sm font-bold">750</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-[#1C1C27] overflow-hidden border border-green-500/50">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="A playful emote animation of a character juggling glowing orbs." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCD_nB9KGFSpbcDlbFZYZ_X1oOYVQ89xO8MVAdiq4extKd5xRXCbqo1VcZ2qt-H_gLthaXatJgUz88PNnJc7-TvA1rmaWMJJPVEWWUn4yy7KMhx_wZzgv91fWpYUG0GZJuOOrgwr1XRuYNxLxuaXMcpGyK-hKrRFreSVEbct0uvrGTJaOSQvf3haoGsaJXzRiNke7NDZ7dEEXGPrXunuLgj7-UkS5ij2O-Df-LYi0Sv4OFmfRCjra66VB319jOxChGnkuY2shMawpJr");'></div>
+<div class="flex flex-col p-3 pt-0">
+<p class="text-white text-base font-medium leading-normal truncate">Juggler Emote</p>
+<div class="flex items-center justify-between mt-1">
+<p class="text-green-500 text-sm font-bold">Common</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-[#EAB308]">workspace_premium</span>
+<p class="text-white text-sm font-bold">500</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-[#1C1C27] overflow-hidden border border-rarity-legendary/50 relative">
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center rounded-xl">
+<p class="text-white font-bold text-lg tracking-wider -rotate-12 border-2 border-white px-4 py-1">OWNED</p>
+</div>
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="A player avatar with a golden suit of armor." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNumwwm6KCPArVmJqzHKFNsy77g0PUm47ZvzL0SsjUpOnRWc5MH-BuAqyypdrqU-aw-Z50UkIrI0Qv4Y2XnkneocYon4od26Pakmb8a0mRcePJx2UqrdKvamyKTlpRrlIm-SpZUTDtN67l1u5KOdWoU7BxY77J3L45hON4JUCGF2Y-cgrToguOvgclt-ELsTaqR66-tqjFZrn8oka8zpW44mZ8rTK7RMDrvn3k5JPeZe0lha_3_-y01Re-x77kFP8b0rtQxNqWE_u9");'></div>
+<div class="flex flex-col p-3 pt-0">
+<p class="text-white/50 text-base font-medium leading-normal truncate">Aurum Knight Skin</p>
+<div class="flex items-center justify-between mt-1">
+<p class="text-rarity-legendary/50 text-sm font-bold">Legendary</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-[#EAB308]/50">workspace_premium</span>
+<p class="text-white/50 text-sm font-bold">5000</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-[#1C1C27] overflow-hidden border border-rarity-rare/50">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="A holographic blue spray paint design of a planet." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBaKhGXlOAS1_kGBIharAcccw2Zd5rDauuaQ-kSs6pmPTTvNnNTy3N_U7WR-Gf5hajVBSjdWixxRCAYztY6zrHuKHJOL6HtlQ56vwp7mlmkZxGYi-nHme33Y2Lzhx_1ajEtLQC9psagccHLtbA958tt43zoaRlkWPPlT9-Ds2NRW4raaMN4h1QfX5s3KdwzYol5r-QpSOEQWEi0Nf-K0x2YwUhEscQ_mAwOt2s5gv23nP1FCu65U2OLdNDZnN1LJMN6Mvtcwu0Lr3qw");'></div>
+<div class="flex flex-col p-3 pt-0">
+<p class="text-white text-base font-medium leading-normal truncate">Galactic Spray</p>
+<div class="flex items-center justify-between mt-1">
+<p class="text-rarity-rare text-sm font-bold">Rare</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-[#EAB308]">workspace_premium</span>
+<p class="text-white text-sm font-bold">600</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-[#1C1C27] overflow-hidden border border-rarity-epic/50">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover" data-alt="A weapon skin that makes a pistol look like it is made of dark, cosmic energy." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCLH0o6b74CwSdYK7fj6zWGdVQ39B0nUmXWzCCB265wCPk_Hv4tQGvKAfH3OJDuk4a31fzKCtvUw9-uWHEnPZhJReJ6TdgY_bq673elEcaVHYs91C7YPa1JNAz7gSI_Ljc9dnPoysoqfdUSMuhxwbE0adovNOnp3trL52tT-x9bzdp1NF9oYl4EidqcgS8WYL22IFqh8MEeGHpjDSCygoi6kJb7leQP0FnwVOQ1v1p_JZ2OmoSIh7U_YU7FWzONadHkb1w5oEc6cxJB");'></div>
+<div class="flex flex-col p-3 pt-0">
+<p class="text-white text-base font-medium leading-normal truncate">Nebula Pistol Wrap</p>
+<div class="flex items-center justify-between mt-1">
+<p class="text-rarity-epic text-sm font-bold">Epic</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-base text-[#EAB308]">workspace_premium</span>
+<p class="text-white text-sm font-bold">1800</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

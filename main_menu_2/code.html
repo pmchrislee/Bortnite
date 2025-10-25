@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Lobby UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#00FFFF",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        font-size: 24px;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+      }
+      .bg-glass {
+        background-color: rgba(26, 29, 46, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    </style>
+<style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display">
+<div class="relative flex h-screen w-full flex-col overflow-hidden group/design-root">
+<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat" data-alt="Abstract gradient background representing an in-game skybox." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5YpTpG4F5Xj7pKE1zxgCxPU2YIwmmdfrbOfonI8RvPsaPryNu--3iZ29yeJGbITjIVtNuBOkooNQq6DiBrkT5kfEpYmkfk2QZgGYtiZFTIKzaBka0RQzWHbcDCYKHdn0iRczzoWo0JSrl5RRDQQUjI6CZ3Lg179kTwB4JD9AWo3l2_T_PbLIS7-oSUgX9RwnwpWa9k8boWGimYLtFPPbLvG3_XJEKzMi4DxQGtNLpgKfA0s1JMLeNzgicIvHcGtbPcAl93hnslz0I');">
+<div class="absolute inset-0 bg-black/40"></div>
+</div>
+<div class="relative z-10 flex h-full flex-col p-4 lg:p-8">
+<header class="flex w-full items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-primary/50" data-alt="Circular player avatar with a purple background and a white silhouette." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJkS8z7jeEHVyiaGS3xQYMP1rZULwAP0h0Yao6hdgGekh8r3DLPyQEF5Tm1URWal40c-AOAwZ-ZBB-GGTpO5NIuvPdKPpNYnmNxjnyNOna8HdHc8x160PfpjPbxpvmnuNhLsI0Ixa4Pqv3XLz1ZA-yI1PyD3mbl7MQZL8ZuhcpbbNfkS156T7_4vv0CU6aV-ms31HHW6BsEiY4kYzJUmN9Hak8X_FSjAcbDf_0_mUF1sQ6tC4WOYMhrOQL6tO5yRrvXSNBUUsNbOsC");'></div>
+</div>
+<div class="flex flex-col">
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Player1234</h2>
+<div class="flex items-center gap-2 mt-1 w-[180px] md:w-[250px]">
+<div class="flex-1 rounded-full bg-white/20 h-2">
+<div class="h-full rounded-full bg-primary" style="width: 60%;"></div>
+</div>
+<p class="text-white text-sm font-medium leading-normal">LVL 25</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-2 bg-glass px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-yellow-400">monetization_on</span>
+<p class="text-white text-base font-bold leading-normal tracking-[0.015em] shrink-0">500</p>
+</div>
+<div class="flex items-center gap-2 bg-glass px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-purple-400">diamond</span>
+<p class="text-white text-base font-bold leading-normal tracking-[0.015em] shrink-0">120</p>
+</div>
+<button class="text-white/70 hover:text-white transition-colors bg-glass p-2.5 rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col justify-end">
+<div class="flex items-end justify-between w-full">
+<div class="hidden md:block w-full max-w-sm">
+<div class="bg-glass p-4 rounded-lg">
+<h3 class="text-white font-bold text-lg mb-3">Latest News</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-primary/20 hover:bg-primary/30 transition-colors">
+<div class="size-12 rounded bg-cover bg-center shrink-0" data-alt="Event icon with an orange background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAKwiPc7Hr4eXpQoMhDFtimPD8PQnuGPdIRyRp9KCYIyrIBJnl0SRezfe2HN0Ep3CPmkPwLsETK9o4Dqlp4fyaM8Xaw_arKL6PdUNwKy9kmIAclZojMp470e1bhbKJcu-0R4JSVmFKMaf0Wl5igc93LAUuxLg-k8gAQtNZPn-3ZM2tTgnghAEGy6r-CXjvy40acEKeewW4ALyNDP8MhwRTr_sSxJ-Oo_vQNwnvZNYie-worKbNHdRobbJ825FdmKmCDYTg6gq4py4xo');"></div>
+<div>
+<p class="font-bold text-white text-sm">New Season: Alien Invasion!</p>
+<p class="text-white/70 text-xs">The Mothership has arrived. Drop in now!</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/10 transition-colors">
+<div class="size-12 rounded bg-cover bg-center shrink-0" data-alt="Update icon with a green background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBC0PhmYJkGSCxuloi7VWy946j6CWgDGqhNtkCXV3v8OTsWSukkOOD62TgPA-q2NPUQbBj_MySxtBsNZuhuGcUaObdnYzVz04yXaXy_yoYiZWHUl8HQq1dJOsIY8iXzqrV6QQo5cX5YBU8ytWfuKXTp48OJGzdlKJwmKVhuMliYIAJ4yhuMQyuZz0YRd50HVl_gWyfHFpTX6XF2iJl0djETs4MIW9Wk_By1tkFEsVr7VfYSnWJLV_NGsSTYo-jCvSmQZ3kj7oLbuGuN');"></div>
+<div>
+<p class="font-bold text-white text-sm">Patch Notes v3.4.1</p>
+<p class="text-white/70 text-xs">Weapon balancing and bug fixes.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-end gap-6 w-full md:w-auto">
+<div class="bg-glass rounded-lg p-6 text-center md:text-right w-full max-w-md md:w-[420px]">
+<h1 class="text-white tracking-light text-[32px] font-bold leading-tight">SQUADS</h1>
+<p class="text-[#9d9db9] text-sm font-normal leading-normal">4 PLAYERS</p>
+<div class="flex justify-center md:justify-end mt-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-white/10 hover:bg-white/20 text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors">
+<span class="truncate">CHANGE MODE</span>
+</button>
+</div>
+</div>
+<button class="group relative flex w-full max-w-md md:w-[420px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-20 bg-primary text-background-dark text-4xl font-bold leading-normal tracking-[0.05em] shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/50 transition-all duration-300 transform hover:scale-105">
+<span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-500 group-hover:translate-x-full animate-[pulse_2s_ease-in-out_infinite]"></span>
+<span class="relative z-10">PLAY</span>
+</button>
+</div>
+</div>
+</main>
+<footer class="w-full mt-4">
+<div class="bg-glass rounded-lg w-full mx-auto">
+<nav class="grid grid-cols-4 sm:flex sm:w-full sm:justify-around p-1.5 sm:flex-wrap">
+<a class="flex flex-col items-center gap-1 text-primary p-2 rounded-lg text-center transition-colors flex-1" href="#">
+<span class="material-symbols-outlined fill">gamepad</span>
+<span class="text-xs font-bold tracking-wider">LOBBY</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/70 hover:text-white p-2 rounded-lg text-center transition-colors hover:bg-white/10 flex-1" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-xs font-bold tracking-wider">CLUBS</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/70 hover:text-white p-2 rounded-lg text-center transition-colors hover:bg-white/10 flex-1" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-xs font-bold tracking-wider">COMPETE</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/70 hover:text-white p-2 rounded-lg text-center transition-colors hover:bg-white/10 flex-1" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-xs font-bold tracking-wider">LEADERBOARDS</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/70 hover:text-white p-2 rounded-lg text-center transition-colors hover:bg-white/10 flex-1" href="#">
+<span class="material-symbols-outlined">checkroom</span>
+<span class="text-xs font-bold tracking-wider">LOADOUT</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/70 hover:text-white p-2 rounded-lg text-center transition-colors hover:bg-white/10 flex-1" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-xs font-bold tracking-wider">SHOP</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/70 hover:text-white p-2 rounded-lg text-center transition-colors hover:bg-white/10 flex-1" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span class="text-xs font-bold tracking-wider">PETS</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/70 hover:text-white p-2 rounded-lg text-center transition-colors hover:bg-white/10 flex-1" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="text-xs font-bold tracking-wider">TRADE</span>
+</a>
+</nav>
+</div>
+</footer>
+</div>
+</div>
+
+</body></html>

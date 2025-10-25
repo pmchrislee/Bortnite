@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>In-Game HUD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d41111",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221010",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .vignette {
+            box-shadow: inset 0 0 15vw 5vw rgba(212, 17, 17, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+<!-- Game World Background -->
+<div class="absolute inset-0 bg-center bg-no-repeat bg-cover vignette" data-alt="First-person view of a futuristic, war-torn city street with rubble and neon signs." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0knxHI3gHU03PkE9vYgFBVX8xgPppSPBiEkhv7CiGcL9jhKCelXPQ7ylLV1LeyL5v8IDsChiKNVR9dlNCsT3x0WMkTRnlTTgZcTO6KIwq7dRFUbkXZ0nUPJ8hwD4NFeMJ24BDPcGkDQp34J1V0dWn_i81nw6hg2_MqwvdQZrOC9W4uWGA_GRMdIFgjSiw0PAB9yYlG4qtaAzsd2gH94k7Jg_8PrsZHnBjY1WJiOyFHNaSDazlsul5RQZeNXMYovfdxR3M_nl7sVZm");'></div>
+<!-- Player Weapon (Placeholder) -->
+<div class="absolute bottom-0 right-0 h-3/4 w-3/4 bg-contain bg-no-repeat bg-bottom" data-alt="Futuristic assault rifle held in first-person perspective." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDXjYPfOaaRzr5DuRX0dt6F7SKX0pxbWqMk64Pc_62F4NolLpTbjXjno7n6iHladFJjXxFAAbspsvPnEHR53OFNYTqfnVhtaMzP7RLHWxdIAyiLv5AuA4cP-vUJIIb1ElPId_UDbdPJCgfzINw-qPcZUTfqW_0E4xQiHilKZnd6Ejvrd0XAP-Ss4qbjXjlFXbPfpmlW6bmzFSi9vZ7xseCtrQ4nNExo1EcaMUKW7kBuBFrjVs-lE0HR9Y1MUdGULdz_e6eBZdH0KhuW"); transform: scale(1.1) translate(10%, 10%);'></div>
+<!-- UI Overlay -->
+<div class="relative z-10 flex h-full w-full flex-col justify-between p-4 sm:p-6 text-white">
+<!-- Top Section: Objective & Minimap -->
+<header class="flex justify-between items-start">
+<!-- Mini-map -->
+<div class="w-40 h-40 sm:w-48 sm:h-48">
+<div class="relative w-full h-full bg-black/30 backdrop-blur-sm rounded-lg border border-white/10 p-2">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover rounded-md object-cover" data-alt="Top-down tactical map view of an urban area with objective markers." data-location="Sector Gamma" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3gPoWZbpAywJoi4_Dtc5vsUR2F8Cj2PbPA27GsaTUOnwqst6ZBq5NdDUzsB4IcBcOMPZzkJENHD994j1UOSKpxuZ2ryQbKnXBAo-uSDfFlX7Jky9aDwJWMXMtVmtK7xLYHcDwTs8ScRMkzhsrpd796QEaNNCESlGzAeyuI0ce_feZ5v3T4By4xc7pydhVdPkYCTl-zUI3friBmIieMHQMkoLXXGftH4KF-gtMTq1XjvAmb4DYBW5RnwWaZ9QWG9LIenRO6RK3ND0H");'>
+<!-- Player Indicator -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-cyan-400" style="font-size: 28px;">navigation</span>
+</div>
+<!-- Enemy Indicator -->
+<div class="absolute top-1/4 right-1/4 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Objective Indicator -->
+<div class="flex flex-col items-center text-center -translate-x-1/2 left-1/2 absolute">
+<h3 class="tracking-light text-xl sm:text-2xl font-bold leading-tight text-shadow" style="text-shadow: 0 0 8px rgba(255, 204, 0, 0.8);">Capture Zone B</h3>
+<p class="text-base sm:text-lg font-normal leading-normal" style="text-shadow: 0 0 5px rgba(0,0,0,0.7);">Time Remaining: 01:30</p>
+</div>
+</header>
+<!-- Center Section: Reticle & Prompts -->
+<main class="absolute inset-0 flex items-center justify-center">
+<!-- Reticle -->
+<div class="w-8 h-8 flex items-center justify-center">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 7V3" stroke="#00E0FF" stroke-linecap="round" stroke-width="2"></path>
+<path d="M12 21V17" stroke="#00E0FF" stroke-linecap="round" stroke-width="2"></path>
+<path d="M17 12L21 12" stroke="#00E0FF" stroke-linecap="round" stroke-width="2"></path>
+<path d="M3 12L7 12" stroke="#00E0FF" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="12" cy="12" fill="#00E0FF" r="1.5"></circle>
+</svg>
+</div>
+<!-- Interaction Prompt -->
+<div class="absolute mt-24 text-center">
+<p class="text-white text-lg font-medium leading-normal bg-black/40 px-3 py-1 rounded-md" style="text-shadow: 0 0 5px rgba(0,0,0,0.7);">
+<span class="font-bold">[F]</span> Pick Up Weapon
+                    </p>
+</div>
+</main>
+<!-- Bottom Section: HUD & Abilities -->
+<footer class="flex justify-between items-end">
+<!-- Health & Armor Bars -->
+<div class="flex flex-col gap-4 w-1/3 max-w-xs">
+<div class="flex flex-col gap-2">
+<div class="flex gap-2 items-center">
+<span class="material-symbols-outlined text-white/80" style="font-size: 20px;">favorite</span>
+<p class="text-white text-base font-medium leading-normal">Health</p>
+</div>
+<div class="rounded bg-black/40 backdrop-blur-sm p-0.5 border border-white/10"><div class="h-2 rounded-sm bg-cyan-400" style="width: 85%;"></div></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex gap-2 items-center">
+<span class="material-symbols-outlined text-white/80" style="font-size: 20px;">shield</span>
+<p class="text-white text-base font-medium leading-normal">Armor</p>
+</div>
+<div class="rounded bg-black/40 backdrop-blur-sm p-0.5 border border-white/10"><div class="h-2 rounded-sm bg-white" style="width: 100%;"></div></div>
+</div>
+</div>
+<!-- Ammo & Abilities -->
+<div class="flex items-end gap-6">
+<!-- Contextual Abilities -->
+<div class="flex gap-4 items-center">
+<div class="flex flex-col items-center gap-1 opacity-50">
+<div class="w-12 h-12 bg-black/40 backdrop-blur-sm border border-white/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white/60">emergency</span>
+</div>
+<span class="text-xs font-bold text-white/60">Q</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-14 h-14 bg-black/40 backdrop-blur-sm border-2 border-orange-500 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(249,115,22,0.6)]">
+<span class="material-symbols-outlined text-orange-500">local_fire_department</span>
+</div>
+<span class="text-xs font-bold text-orange-500">G</span>
+</div>
+</div>
+<!-- Ammo Counter -->
+<div class="text-right">
+<p class="text-5xl font-bold text-cyan-400" style="text-shadow: 0 0 10px rgba(0, 224, 255, 0.7);">28<span class="text-2xl font-normal text-white/80"> / 120</span></p>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

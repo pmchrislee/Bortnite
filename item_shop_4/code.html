@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>In-Game Item Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1111d4",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm p-4 justify-between border-b border-white/10">
+<div class="flex size-10 items-center justify-center rounded-lg hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl">arrow_back</span>
+</div>
+<h1 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Item Shop</h1>
+<div class="flex h-10 items-center justify-end gap-2 rounded-full bg-[#282839] px-4">
+<span class="material-symbols-outlined text-cyan-400 text-xl">diamond</span>
+<p class="text-white text-base font-bold leading-normal tracking-[0.015em] shrink-0">1,250</p>
+</div>
+</div>
+<div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden pt-4">
+<div class="flex items-stretch p-4 pt-0 gap-3">
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg bg-[#1c1c27] shadow-[0_0_4px_rgba(0,0,0,0.1)] min-w-[300px]">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-lg flex flex-col" data-alt="Futuristic soldier in glowing blue and purple armor holding a plasma rifle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDF_sVqR1RUUmRcZ-dT5eJ9os_nSBQ0t1e-nvo46Jxa02GqkRYhaNVj718_vEvwIgAG0P93yDW9Oyzp5gDvpdedjt0jE86txCxjoWBcrKOELSfoLojf3IiDNyjL9rVkHj5T8dC4AzNtNqy-iWWu5hV2C2Mze0q1C_ZEFzcl6hdsiZp_PxnKvze18LR3ynm_A8hvLw1Thg4qGE3-yq0Mhe3aMu7yqn9j6qSO8YuTYXXKCc1JpyuUTZ6qEXIwRtVGG2kJB6IH2rgVnkBz");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-base font-medium leading-normal">Galaxy Striker Bundle</p>
+<p class="text-[#9d9db9] text-sm font-normal leading-normal">Weapon Skin, Emote &amp; Spray.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/80 transition-colors gap-2">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<span class="truncate">2,800</span>
+</button>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg bg-[#1c1c27] shadow-[0_0_4px_rgba(0,0,0,0.1)] min-w-[300px]">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-lg flex flex-col" data-alt="Glowing alien rifle with bio-luminescent patterns against a dark backdrop" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBnNS1HtD1iSHPR7W-zNyXttWRAczb5STvoJCOOlhh2EQj7KD3jJQEDYCh8YiZ0GmFGQ6Iuxm6LTuqJsgEBwlrqV14oyDDumz7Bf7wGVfpeTS-3LhpoyOHxS_vUpwkYm9NBOB4NRvwDyWxny1KfgcnGunUD_N4h_bnklm2m2IVCR1DeO3JZDpUheUVINKBxcmHaisq_GllHug3ArOT_CQ9bKSQAuT1K26h6EvfTnngNFUJIMD73K_R1cQdkevJZYBxDCefbkCmOiQ2O");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-base font-medium leading-normal">Xenomorph Rifle Skin</p>
+<p class="text-[#9d9db9] text-sm font-normal leading-normal">Evolve your arsenal.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#282839] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#3a3a4c] transition-colors gap-2">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<span class="truncate">1,200</span>
+</button>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg bg-[#1c1c27] shadow-[0_0_4px_rgba(0,0,0,0.1)] min-w-[300px]">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-lg flex flex-col" data-alt="A player character doing a holographic dance emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAkKqWyANAsE2HkNKsz6I95V-8LyWkelz3owr_Fby3FqbpEj58_-pri9fxxtW5dfPULnXLE5nHuwqi07IPOqAjV1qTOzTscUo9ycEyZj3uoYBqG0obVo4zALdWNs-a459EreEn331gA1WRRgA-1zTP8bi4zNZZESgG9IjVIiaCPUPjt-WwMx8QjhNWPfssMncKzkEJG96gZd9YmTAJCSeybxm5QTOKq8v0VVGyF0wrq2smoevRX8XK9GjhD90XbpG6cyiKShbuxdXnO");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-base font-medium leading-normal">Cyber Dance Emote</p>
+<p class="text-[#9d9db9] text-sm font-normal leading-normal">Show off your moves on the battlefield.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#282839] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#3a3a4c] transition-colors gap-2">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<span class="truncate">500</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-0 pt-5">Daily Rotation</h2>
+<div class="flex gap-4 py-4 px-4">
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-14 grow items-center justify-center rounded-lg px-3 bg-[#282839]">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">14</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-[#9d9db9] text-sm font-normal leading-normal">Hours</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-14 grow items-center justify-center rounded-lg px-3 bg-[#282839]">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">25</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-[#9d9db9] text-sm font-normal leading-normal">Minutes</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-14 grow items-center justify-center rounded-lg px-3 bg-[#282839]">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">48</p>
+</div>
+<div class="flex items-center justify-center"><p class="text-[#9d9db9] text-sm font-normal leading-normal">Seconds</p></div>
+</div>
+</div>
+<div class="sticky top-[72px] z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex gap-3 p-4 overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-primary pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Featured</p>
+</div>
+<div class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-[#282839] hover:bg-[#3a3a4c] transition-colors pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Daily</p>
+</div>
+<div class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-[#282839] hover:bg-[#3a3a4c] transition-colors pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Human</p>
+</div>
+<div class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-[#282839] hover:bg-[#3a3a4c] transition-colors pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Alien</p>
+</div>
+<div class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-[#282839] hover:bg-[#3a3a4c] transition-colors pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Skins</p>
+</div>
+<div class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-[#282839] hover:bg-[#3a3a4c] transition-colors pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Emotes</p>
+</div>
+<div class="flex h-10 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-[#282839] hover:bg-[#3a3a4c] transition-colors pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">Cosmetics</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 p-4">
+<div class="flex flex-col gap-2 rounded-lg bg-[#1c1c27] p-2 shadow-lg">
+<div class="relative w-full aspect-square bg-cover bg-center rounded-md" data-alt="A player doing a thumbs-up emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDnCk4Rk96ISzAIxKHPoLOMfhSrDr6hIbDXsTOm3Jh21OkH7_v7j4qMJA8xVgHbWRD9nxny42rtxZisAy_4KocPJ7O_s-v0oOg6iSApHLmCCwR7dwmthp5rG_e39vnW661OeD2vKSuxm4920_wGIZdDy50MOVFq72CSfKImis8dsbWwIiDz79y9DpM-iqdZOESAtA828eI6i1xjjLCVfRwigZGW8hcq1aNcmXpH1Tyjy5gsc6MFUMBe5U1tnz3kI6gY0GGOAEegdVVk");'>
+<div class="absolute top-2 left-2 rounded-full bg-cyan-500/20 px-2 py-0.5 border border-cyan-400">
+<p class="text-cyan-300 text-xs font-bold">HUMAN</p>
+</div>
+</div>
+<div class="flex flex-col px-1">
+<p class="text-white text-base font-medium leading-tight">Thumbs Up Emote</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<p class="text-white text-base font-bold">200</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-[#1c1c27] p-2 shadow-lg">
+<div class="relative w-full aspect-square bg-cover bg-center rounded-md" data-alt="A sleek black and purple alien rifle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAEz83U7O4dW--l4mAkCYJ4KR-3MphauXjp8lvQFzNg8dHirrlT2O5Y0XlgBpf8t0UT4MLJGUVHn1WgAgMo0EUiRt1pGUI3U82f1d1L6E-PugKkLq719XAG4gyH66bf3myoxlOTm9Fo2Oj_012W-GAJZuSqlRb3A_PtvWF840nQwWtQEp5hIhOO1qG-j__Wkd_VYzagX-dncdJ53GLixBYPBMrYUBqF2JHD89ozkTRDDGkN3_VR8ZMlpO2X6d0vUQ6LX1WrWlur6UDY");'>
+<div class="absolute top-2 left-2 rounded-full bg-purple-500/20 px-2 py-0.5 border border-purple-400">
+<p class="text-purple-300 text-xs font-bold">ALIEN</p>
+</div>
+</div>
+<div class="flex flex-col px-1">
+<p class="text-white text-base font-medium leading-tight">Void Piercer Skin</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<p class="text-white text-base font-bold">800</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-[#1c1c27] p-2 shadow-lg">
+<div class="relative w-full aspect-square bg-cover bg-center rounded-md" data-alt="An alien-themed weapon charm shaped like a small, green creature" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB7xgBZeSlvH4g_izVfo_WysRP548GafpQo-inir7mYhHkKloof2bqoZt8TeF5YNaFhmb5xFyWG9rLI9O4Xxa-wjmIvWUYvhQRFXwEHOhoJxlg2Z8ggP4Bo-MswzIpShq2l6kPQcKJZpXvU0zWLPtQWUysb2JwaE_Spl0IbUZbqogwLioUw1F-o0RC_jQXj87sqwwk5-tDPD-G1B3bAAKTC4Lh3JqFy_NxGqEYeL19Zv9XHtr36SvK1uBKvBBkUQuQY66kvVAqvSDo5");'>
+<div class="absolute top-2 left-2 rounded-full bg-purple-500/20 px-2 py-0.5 border border-purple-400">
+<p class="text-purple-300 text-xs font-bold">ALIEN</p>
+</div>
+</div>
+<div class="flex flex-col px-1">
+<p class="text-white text-base font-medium leading-tight">Gloop Charm</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<p class="text-white text-base font-bold">400</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-[#1c1c27] p-2 shadow-lg">
+<div class="relative w-full aspect-square bg-cover bg-center rounded-md" data-alt="A rugged human-themed weapon skin with metallic plates and scratches" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_ZpmAaDHyaEvcgVc0NocPRxHjKUgDDOAP9ZIEgP_N0ID-n8IBsZLa4UTzrzv6VxkhsuDPVRajMCDO9jVFGuReTz0ij4nL_8rfzUPkItKAWXIqMi7xthL7ZGlymjE-ff2Aen_ENEkEDc5bhPvee5E6nX9aJVCfIhD_SMh4pSy1CGxSEzwPimDYmxeVshTCbtGZYxpPMqhW3beJJroQPO-B3hIva6KoYRWGrKEuxAfZswbDbo7ZOykrREIYrQxaJgH77XIVnYN6Ffyq");'>
+<div class="absolute top-2 left-2 rounded-full bg-cyan-500/20 px-2 py-0.5 border border-cyan-400">
+<p class="text-cyan-300 text-xs font-bold">HUMAN</p>
+</div>
+</div>
+<div class="flex flex-col px-1">
+<p class="text-white text-base font-medium leading-tight">Wasteland Rifle Skin</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<p class="text-white text-base font-bold">1,200</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-[#1c1c27] p-2 shadow-lg">
+<div class="relative w-full aspect-square bg-cover bg-center rounded-md" data-alt="A hologram projection emote showing a player's logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWP5XQ1r-P56uQIISwnmFBb3LWhY99fID-btuOLI6VyGr8j_sm6qLJE9uBrCQOvYfG1BmWjOGo_fJqXRy-pqWIisV9DmqB-8rhQ9iO-x68nPwZjJYQ0V_oqjifH9cZO_1R_Nl3HjMm1SWioiefMjDjVNiXbvb4_ZphETCfFSCC5-m2ZFwBPUB7vymePeZxOkVPkiT7CzP7Db-fw7dmW3Px_GzCPy2W2cthohBhhZcud-KdPR1rWXbGQw_1MYn80X8pAAG1UzDE5wgD");'>
+<div class="absolute top-2 left-2 rounded-full bg-cyan-500/20 px-2 py-0.5 border border-cyan-400">
+<p class="text-cyan-300 text-xs font-bold">HUMAN</p>
+</div>
+</div>
+<div class="flex flex-col px-1">
+<p class="text-white text-base font-medium leading-tight">Holo-Tag Emote</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<p class="text-white text-base font-bold">600</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-[#1c1c27] p-2 shadow-lg">
+<div class="relative w-full aspect-square bg-cover bg-center rounded-md" data-alt="A vibrant purple and pink weapon skin with cosmic patterns" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCiO7qkWRcpclFRZMcdTkkeEcQL-lBw9ilbVr5jiQqM2KqZHOfYv_teP-VN19LXOkwDysB7CMKlxDRUl6b53RvG2QI1teJ-2Jgu1ZdDdsihtYOdetviskq04lDw6NnV04Nt37wT97ihy7PtNMEgmPRXH2xmiQYBWSpQFam4tnuxmGQca9TL7Zvg5-EDp7T2QyHM0ccO9MDirWbUH2W4eNkzHphc30ulaEWe84n4_UXLEuAr578ADI-nmCBse-mEcg22nuhMpuZvUFTa");'>
+<div class="absolute top-2 left-2 rounded-full bg-purple-500/20 px-2 py-0.5 border border-purple-400">
+<p class="text-purple-300 text-xs font-bold">ALIEN</p>
+</div>
+</div>
+<div class="flex flex-col px-1">
+<p class="text-white text-base font-medium leading-tight">Cosmic Burst Skin</p>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-cyan-400 text-lg">diamond</span>
+<p class="text-white text-base font-bold">800</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clubs Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4A00E0",
+              "background-light": "#f6f6f8",
+              "background-dark": "#1A1C22",
+              "accent-cyan": "#00F2FE",
+              "accent-gold": "#FFD700",
+              "accent-red": "#E53935",
+              "surface-dark": "#282839",
+              "surface-light": "#e4e4e7"
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-zinc-900 dark:text-white">arrow_back</span>
+</div>
+<h1 class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Clubs</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-zinc-900 dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">storefront</span>
+</button>
+</div>
+</div>
+<div class="pb-3 px-4">
+<div class="flex border-b border-zinc-200 dark:border-zinc-700 justify-between">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-zinc-900 dark:text-white pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Club Activities</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-zinc-500 dark:text-zinc-400 pb-[13px] pt-4 flex-1 relative" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">My Club</p>
+<span class="absolute top-2 right-4 flex h-4 w-4">
+<span class="relative inline-flex rounded-full h-4 w-4 bg-accent-red text-white items-center justify-center text-xs">2</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-zinc-500 dark:text-zinc-400 pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Leaderboards</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-6 px-4 py-4">
+<div class="flex flex-col gap-3 rounded-xl bg-surface-light dark:bg-surface-dark p-4">
+<div class="flex items-center justify-between">
+<h2 class="text-zinc-900 dark:text-white text-lg font-bold">Weekly Club Challenges</h2>
+<div class="flex items-center gap-1 text-zinc-500 dark:text-zinc-400">
+<span class="material-symbols-outlined text-sm">timer</span>
+<span class="text-sm font-medium">3d 12h left</span>
+</div>
+</div>
+<p class="text-zinc-600 dark:text-zinc-400 text-sm">Contribute with your club members to unlock tiered rewards for everyone!</p>
+<div class="w-full bg-zinc-200 dark:bg-zinc-700 rounded-full h-2.5">
+<div class="bg-accent-cyan h-2.5 rounded-full" style="width: 65%"></div>
+</div>
+<div class="text-right text-zinc-500 dark:text-zinc-400 text-xs font-medium">13,000 / 20,000 XP</div>
+<div class="flex justify-between items-end">
+<div class="flex flex-col items-center gap-1 text-center">
+<div class="relative">
+<div class="w-12 h-12 rounded-lg bg-zinc-300 dark:bg-zinc-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-zinc-500 dark:text-zinc-400 !text-3xl">paid</span>
+</div>
+<span class="material-symbols-outlined absolute -top-1 -right-1 text-accent-cyan !text-lg">check_circle</span>
+</div>
+<p class="text-xs text-zinc-500 dark:text-zinc-400">5k COINS</p>
+</div>
+<div class="flex flex-col items-center gap-1 text-center">
+<div class="relative">
+<div class="w-12 h-12 rounded-lg bg-zinc-300 dark:bg-zinc-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-zinc-500 dark:text-zinc-400 !text-3xl">diamond</span>
+</div>
+<span class="material-symbols-outlined absolute -top-1 -right-1 text-accent-cyan !text-lg">check_circle</span>
+</div>
+<p class="text-xs text-zinc-500 dark:text-zinc-400">100 GEMS</p>
+</div>
+<div class="flex flex-col items-center gap-1 text-center">
+<div class="relative">
+<div class="w-14 h-14 rounded-lg border-2 border-accent-cyan bg-zinc-300 dark:bg-zinc-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-zinc-500 dark:text-zinc-400 !text-4xl">styler</span>
+</div>
+</div>
+<p class="text-xs text-zinc-900 dark:text-white font-medium">Avatar BLING</p>
+</div>
+<div class="flex flex-col items-center gap-1 text-center opacity-50">
+<div class="w-12 h-12 rounded-lg bg-zinc-300 dark:bg-zinc-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-zinc-500 dark:text-zinc-400 !text-3xl">shield</span>
+</div>
+<p class="text-xs text-zinc-500 dark:text-zinc-400">Rare Banner</p>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary/30 text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 mt-2">
+Claim Rewards
+</button>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-surface-light dark:bg-surface-dark p-4">
+<div class="flex items-center justify-between">
+<h2 class="text-zinc-900 dark:text-white text-lg font-bold">Club vs. Club</h2>
+<span class="text-accent-red text-sm font-bold animate-pulse">LIVE</span>
+</div>
+<p class="text-zinc-600 dark:text-zinc-400 text-sm">Face off against other clubs in ranked 5v5 and sports modes for glory and exclusive rewards.</p>
+<div class="flex items-center gap-4 p-3 rounded-lg bg-background-light dark:bg-background-dark">
+<div class="text-center">
+<img class="h-12 w-12 rounded-md object-cover mx-auto" data-alt="Cosmic Void Club Banner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnQtshMdorxK16Y6z-lWMTJPq0Ep5pk8vf9NIO-MZi2l5RFImcDyIeChrQRXKUEieRCW4LMENUzZyeZMc6jVEgvfH5Gfsf0TbVrZ5KBQYaujan6RcKB0gDNFRk9MMtNLGyvayFEsPnSn5uk2Uw9v9rASdu4m1WeeFu_2qCbB69caaSyf15JQUcdYbJg3Uy1z-Rtss3UATmDJDI2wj5k_U3qA0Qg0PSMotgdXmZk7q4OBe9M3wo2hvbMUtJMZ5p8AxkCJqFGhrUWqnL"/>
+<p class="text-xs font-bold mt-1 text-zinc-900 dark:text-white">VOID</p>
+</div>
+<div class="flex-1 text-center">
+<p class="text-zinc-500 dark:text-zinc-400 text-xs font-medium">5v5 Mode</p>
+<p class="text-zinc-900 dark:text-white text-3xl font-bold">12 - 8</p>
+<p class="text-zinc-500 dark:text-zinc-400 text-xs font-medium">Planet X Arena</p>
+</div>
+<div class="text-center">
+<img class="h-12 w-12 rounded-md object-cover mx-auto" data-alt="Neon Dragons Club Banner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCskRQQdLJ-sP9xO_IM-Yh0RWWAMzQ82aAPdCf7DBFvB_krNYsk6WKwrIRuSiA3FplZQCkqwfvExsH2vmE99rB7tv8E0bEcVAms41AdVOuqzqCltfzDErEbaJ02NDfl9VQXZqSpseT8W5hEQByamYarldAoG0_0-8d4x_AgV6nmy50S8J-WJaVsm_S9eo6wQBMtgsswmaulLFci_ccCydWUrRyr-SAaum9TMfZN_kW8PQsfgKqU5STp-RbE4t5_WX03qHHyKkDQPv2r"/>
+<p class="text-xs font-bold mt-1 text-zinc-900 dark:text-white">ND</p>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-accent-red text-zinc-900 gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 mt-2">
+<span class="material-symbols-outlined !text-xl">swords</span>
+Join the Fight
+</button>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-surface-light dark:bg-surface-dark p-4">
+<h2 class="text-zinc-900 dark:text-white text-lg font-bold">Exclusive Club Missions</h2>
+<p class="text-zinc-600 dark:text-zinc-400 text-sm">Complete these special missions with your clubmates to earn extra Club Points.</p>
+<div class="flex items-center gap-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/20">
+<span class="material-symbols-outlined text-primary !text-3xl">build</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-zinc-900 dark:text-white">Master Builders</p>
+<p class="text-sm text-zinc-600 dark:text-zinc-400">Build 500 structures as a club.</p>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-gold !text-xl">stars</span>
+<span class="font-bold text-zinc-900 dark:text-white">250</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/20">
+<span class="material-symbols-outlined text-primary !text-3xl">public</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-zinc-900 dark:text-white">Planetary Survey</p>
+<p class="text-sm text-zinc-600 dark:text-zinc-400">Explore 3 different biomes on Planet X.</p>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-accent-gold !text-xl">stars</span>
+<span class="font-bold text-zinc-900 dark:text-white">150</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

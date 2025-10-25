@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gem Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00f0ff", // Neon Cyan/Teal
+                        "background-light": "#e0e7ff", // Light lavender-blue for light mode
+                        "background-dark": "#101022", // Deep Space Blue/Purple
+                        "card-light": "#ffffff",
+                        "card-dark": "#1c1c2f",
+                        "text-light-primary": "#1f2937",
+                        "text-dark-primary": "#f9fafb",
+                        "text-light-secondary": "#6b7280",
+                        "text-dark-secondary": "#9ca3af",
+                        "accent-magenta": "#ff00ff",
+                        "accent-gold": "#ffd700",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+      .glow-on-hover {
+        transition: box-shadow 0.3s ease-in-out, transform 0.2s ease-in-out;
+      }
+      .glow-on-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 15px 2px theme('colors.primary / 0.5'), 0 0 5px 0px theme('colors.primary / 0.7');
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light-primary dark:text-dark-primary">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center p-4">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<button class="p-2 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-text-light-primary dark:text-dark-primary">arrow_back</span>
+</button>
+</div>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center uppercase">GEM STORE</h1>
+<div class="flex w-auto items-center justify-end whitespace-nowrap">
+<p class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-magenta text-xl">diamond</span>
+<span>150</span>
+</p>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Headline and Body Text -->
+<div class="px-4 pb-4 pt-6">
+<h2 class="text-text-light-primary dark:text-dark-primary tracking-tight text-[32px] font-bold leading-tight text-left">Get More Gems</h2>
+<p class="text-text-light-secondary dark:text-dark-secondary text-base font-normal leading-normal pt-1">Purchase gems to unlock exclusive items and accelerate your progress.</p>
+</div>
+<!-- First-Time Buyer Offer -->
+<div class="px-4 py-3">
+<div class="relative overflow-hidden flex flex-col sm:flex-row gap-6 rounded-xl border border-solid border-primary bg-card-light dark:bg-card-dark p-6 glow-on-hover">
+<div class="absolute -top-4 -right-4 size-20 rounded-full bg-accent-gold/20 blur-2xl"></div>
+<div class="absolute -bottom-4 -left-4 size-20 rounded-full bg-accent-magenta/20 blur-2xl"></div>
+<div class="flex-shrink-0 flex items-center justify-center">
+<img alt="A glowing treasure chest full of gems, signifying a special offer." class="w-24 h-24 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnEk_iACMxgkul59N2gcFzLR_S3-3ITn0-JvaenSqEx5bYTegDEVvesh8WG6Bzkg3O6pNy3U9KAnwqVBmN-LJbkfGvAqBV-0OlajIQ42Q0ygS8ymJI2AoZ9a1VJJAW-JJCJNXbWV6ALL90rgF7WiG1ZBJ4mYcQrjpyr9M9Jl1wAK2G3Rl1HpSq_IE80Zv4FrzfZi6w0Y5UkDUdj-2mecNXqWp1ykY3ZMUV5WkNEy7DvCZ2cOLXYhU86VXlZGYuPp6TZNDIl5gWm06g"/>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-2">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<h3 class="text-text-light-primary dark:text-dark-primary text-lg font-bold leading-tight">First-Time Buyer Pack</h3>
+<p class="text-xs font-medium leading-normal tracking-[0.015em] rounded-full bg-accent-gold px-3 py-1 text-center text-background-dark font-bold uppercase">One-Time Offer</p>
+</div>
+<p class="text-text-light-primary dark:text-dark-primary text-xl font-bold leading-tight">Get <span class="text-accent-gold">Double Gems</span> on your first purchase!</p>
+<p class="text-text-light-secondary dark:text-dark-secondary text-sm">Select any pack to apply this bonus instantly.</p>
+</div>
+</div>
+</div>
+<!-- Pricing Cards -->
+<div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 px-4 py-3 @3xl:grid-cols-4">
+<div class="glow-on-hover flex flex-1 flex-col gap-4 rounded-xl border border-solid border-white/10 dark:border-[#3b3b54] bg-card-light dark:bg-card-dark p-6">
+<div class="flex-grow flex flex-col gap-2">
+<h3 class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-tight">Handful of Gems</h3>
+<p class="flex items-baseline gap-2 text-text-light-primary dark:text-dark-primary">
+<span class="text-4xl font-black leading-tight tracking-[-0.033em]">$4.99</span>
+<span class="text-base font-bold leading-tight opacity-80">500 GEMS</span>
+</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-white/10 text-primary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-white/20 transition-colors">
+<span class="truncate">Purchase</span>
+</button>
+</div>
+<div class="glow-on-hover flex flex-1 flex-col gap-4 rounded-xl border border-solid border-white/10 dark:border-[#3b3b54] bg-card-light dark:bg-card-dark p-6">
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<h3 class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-tight">Sack of Gems</h3>
+<p class="text-white text-xs font-bold leading-normal tracking-[0.015em] rounded-full bg-accent-magenta px-3 py-1 text-center">+200 BONUS</p>
+</div>
+<p class="flex items-baseline gap-2 text-text-light-primary dark:text-dark-primary">
+<span class="text-4xl font-black leading-tight tracking-[-0.033em]">$9.99</span>
+<span class="text-base font-bold leading-tight opacity-80">1,200 GEMS</span>
+</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-white/10 text-primary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-white/20 transition-colors">
+<span class="truncate">Purchase</span>
+</button>
+</div>
+<div class="glow-on-hover flex flex-1 flex-col gap-4 rounded-xl border-2 border-solid border-primary bg-card-light dark:bg-card-dark p-6">
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<h3 class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-tight">Crate of Gems</h3>
+<p class="text-background-dark text-xs font-bold leading-normal tracking-[0.015em] rounded-full bg-primary px-3 py-1 text-center">POPULAR</p>
+</div>
+<p class="flex items-baseline gap-2 text-text-light-primary dark:text-dark-primary">
+<span class="text-4xl font-black leading-tight tracking-[-0.033em]">$19.99</span>
+<span class="text-base font-bold leading-tight opacity-80">2,800 GEMS</span>
+</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-opacity">
+<span class="truncate">Purchase</span>
+</button>
+</div>
+<div class="glow-on-hover flex flex-1 flex-col gap-4 rounded-xl border border-solid border-white/10 dark:border-[#3b3b54] bg-card-light dark:bg-card-dark p-6">
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<h3 class="text-text-light-primary dark:text-dark-primary text-base font-bold leading-tight">Vault of Gems</h3>
+<p class="text-background-dark text-xs font-bold leading-normal tracking-[0.015em] rounded-full bg-primary px-3 py-1 text-center">BEST VALUE</p>
+</div>
+<p class="flex items-baseline gap-2 text-text-light-primary dark:text-dark-primary">
+<span class="text-4xl font-black leading-tight tracking-[-0.033em]">$49.99</span>
+<span class="text-base font-bold leading-tight opacity-80">7,500 GEMS</span>
+</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-white/10 text-primary dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-white/20 transition-colors">
+<span class="truncate">Purchase</span>
+</button>
+</div>
+</div>
+<!-- Meta Text -->
+<footer class="px-4 pt-6 pb-8">
+<p class="flex items-center justify-center gap-2 text-text-light-secondary dark:text-dark-secondary text-sm font-normal leading-normal text-center">
+<span class="material-symbols-outlined text-base">lock</span>
+                    Secure Payments
+                </p>
+<p class="text-text-light-secondary dark:text-dark-secondary text-xs font-normal leading-normal pt-2 text-center">All purchases are final and non-refundable. <a class="underline hover:text-primary" href="#">Terms of Service</a></p>
+</footer>
+</main>
+</div>
+</body></html>

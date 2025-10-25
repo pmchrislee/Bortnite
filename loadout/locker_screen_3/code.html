@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Armory Customization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#1111d4",
+                    "background-light": "#f6f6f8",
+                    "background-dark": "#101022",
+                },
+                fontFamily: {
+                    "display": ["Space Grotesk", "sans-serif"]
+                },
+                borderRadius: {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<header class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4 md:px-6">
+<h1 class="text-xl font-bold tracking-wider uppercase text-white">Character</h1>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 rounded-full bg-black/20 px-3 py-1">
+<span class="material-symbols-outlined text-xl text-cyan-400">diamond</span>
+<span class="font-bold text-sm">750</span>
+</div>
+<div class="flex items-center gap-2 rounded-full bg-black/20 px-3 py-1">
+<span class="material-symbols-outlined text-xl text-yellow-400">flare</span>
+<span class="font-bold text-sm">3,500</span>
+</div>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 flex-col md:flex-row overflow-hidden">
+<div class="flex flex-1 items-center justify-center p-4 bg-cover bg-center bg-no-repeat" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBuPBqXnoHa8jUDBvtr7OvHHZ6zlXtkBX3OKIVLGHlsKQeXlzLX6ACj6C4AKrt0nK2XZs2p4tW89L1HWmOkcjnIfR6aDjTdE4AjaiujiAq0-BhfGN0o3c9cOXKYHnrDG9JCZAgtdhQ5S5xR8UxYcPcw--rGETfREgJa5i_wYLQ4zvEr7A51-fZDn3IYkhYWlamOU0sSD2hfqroC4tHuEgL7fV1tDjOPWe7E8VL-J0qcG10hFHM83n3iSqvjaeayYE1dXHPpdMJ_bkf');">
+<div class="relative flex h-full w-full items-center justify-center">
+<img alt="3D render of the player's character wearing a Tactical Commando skin" class="max-h-[80vh] object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkgB7ExhFN9VFkv6xV4Ig9XnkBdyXJXhFmmxI2H77DUhij7MOAElnBoAD1tiLtX27r9FymEAWN8-HwWfksNMvo6Xq3bHFp2RvXJ87NgV34nOykk-RXiaS4A8ZgmjAIXJ91VxN8MCDlQXU_gfote-uSDNXc4WjaAb0Vy-K6VtWPPIZOmnN2i6efPZAFKXCXxdIE4D17h2x24iuMPBzcUyWnZ1YLRMJmz1Jv9ayGB7CLOHHO9nGulKlAHPSIAtnO7iWkc3JlrYQEZQFl"/>
+</div>
+</div>
+<aside class="flex w-full flex-col border-l border-white/10 bg-black/20 backdrop-blur-sm md:max-w-md lg:max-w-lg xl:max-w-xl">
+<div class="flex shrink-0 flex-col gap-4 p-4 pb-0">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-black/20 p-1">
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-gray-400 has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:shadow-[0_0_8px_rgba(17,17,212,0.5)]">
+<span class="truncate">Human-Themed</span>
+<input checked="" class="invisible w-0" name="theme-toggle" type="radio" value="Human"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-gray-400 has-[:checked]:bg-purple-600 has-[:checked]:text-white has-[:checked]:shadow-[0_0_8px_rgba(147,51,234,0.5)]">
+<span class="truncate">Alien-Themed</span>
+<input class="invisible w-0" name="theme-toggle" type="radio" value="Alien"/>
+</label>
+</div>
+<div class="flex border-b border-white/10 gap-2 overflow-x-auto">
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-primary pb-3 pt-2 px-3 text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Avatar Skins</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Weapon Skins</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Gliders</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Emotes</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">More</p>
+</a>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4">
+<div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-primary bg-center bg-no-repeat aspect-square bg-cover" data-alt="Tactical Commando avatar skin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4O-g7mYMA_R0Cg48frk1onGE95sPpnCaD0HJcZSMxyttSlT541uW00k7dY39Y_Zi7Trtp36X0z6aiYwH2tTN9H_WDSIJdLZjHMAdhOeVOwMNFBivkttmng8NiaY2Pf5Ma5Qz5lOKKKLFODsxtkIkplxd6t2lzH09Utybg6wM58d7vSA7t5FkN9gyJqEYy-pUR3A2it87eIrY8Xru7oETROBI_Wgc_DPMXJG4pIcvQpFX375-IdWDMp6ktThRVqlb9VUlh0GkppPHE");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">1200</span>
+</div>
+</div>
+<p class="text-sm font-semibold truncate text-center">Tactical Commando</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent bg-center bg-no-repeat aspect-square bg-cover hover:border-gray-400" data-alt="Cyberpunk Mercenary avatar skin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAeBgVXGtvk9NSErChFVNnyOPRhDmzUUl9vNE0ns9N-cP00BbRXo71KIskfHnlwUJCOjGbgd6MTQ1W5sbKMdG9WnHhNXbidCejBmkFkvnAnTspYwSaYWZlnxNQdmFVxJvw8Vo9dRL2GR0xSaW65KTeP9VCGdeooVK8l6XbH7dJOm4cvQz84aYIF-zcd3U25SqHxbE1Cl9prdmcA3Gy5nLbjpk0HE41QZI6qkOMX9AVK2RClTtg3Eiz1A-vdD57D5o-rnP1qv3uuecAy");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">1500</span>
+</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-gray-300">Cyberpunk Mercenary</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent bg-center bg-no-repeat aspect-square bg-cover hover:border-gray-400" data-alt="Urban Operative avatar skin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFMb_gL91Y7w3MTqbAcRWKN3sktCBqXI16Z9DarlhtuETG1xIW2qFhK6uyg0EYnLg4eJEpEJP5OxCiwIjdVBZ0-PUBlRQA0PyMgS04bdw_ywaEYwixDnouni1fDs_w4h24TtwdQyA1VYsEFn6kqb8AK8LPor7aMQ9U0egPuUthYB00L1JBk1EDETUS36op8Tqd7948UR9ghaDV-yBLd18-TTB5S_5brM-j2El-qTyVmwCAB30ZdcUEoe3UX7mLXq3SDtTCXnomzkXN");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">800</span>
+</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-gray-300">Urban Operative</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent bg-center bg-no-repeat aspect-square bg-cover hover:border-gray-400" data-alt="Elite Spec-Ops avatar skin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDfxIaR5JQsd5-h6-GTsjwy8sH5irZWabmgYM-jGe_AQe9s2JCJc0ExGvbG9DBQBDp3ndKZtSlc5vTmTvQtjdcKlA6c9LrubizAvgZVqOJs9N99KFIGyArDpEyhg6KJHGHsDRbhyaS7aRT5SkHSc-hVoi6HsJVjVeD5DX5gP-X1HJlVx1CCcA4cW3z-Qf3Av_yRpunJKUnCGhMELSHi0sKAH624pUdGZASJByfTiyz7nYOjR6XNwn8mwD5zN-wqP2IIY_ijUBQTJcR1");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">2000</span>
+</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-gray-300">Elite Spec-Ops</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent bg-center bg-no-repeat aspect-square bg-cover hover:border-gray-400" data-alt="Heavy Gunner avatar skin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC5xe8TM9bsiBtJu8nL3aTjCqRHO5t_WrQ-nZITGYGz_OR3Ou8V8lqdKt6iotapeg4Fg-wSm0YzdflGv6QgNGo63rFU0IZ9cBGMWt5rEOWnnQzsq33kqTAWeAOQLDhLNVsxX1kW7jnyWaTlTeLJ2ToI1utBro2ID_KFSCoWZ5PbJhFUJO83tFjoxJzw9R7-C3grg_YX0lOwqrKHtOGwe_lFdFXs2LlvZ5bW9qLZdhCPH24dEN8VDGX9GoRVYFxjRWT-333SGQKp8R7B");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">1200</span>
+</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-gray-300">Heavy Gunner</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent bg-center bg-no-repeat aspect-square bg-cover hover:border-gray-400" data-alt="Desert Raider avatar skin" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJlTjSLEZsKvviJlR9KoLZ6Q-gAFO5LZeztA0l4ay4Ao0MILxldABcUIdRW3gIvqrwDCwm3efUDuRnSI2hx1M1Q5uYUHIn1PhG2zT24WFST-DsY9ATs73tkpGNdlpL8bu0NxQUv64xPpwKBHGQQVHPCY6_jD3n8BMT75phjvlxx2JyLWLpCWyoG6geRzXLsS7ix_Lw9vN9G25CDa_9aLp7gBeIPP552alu-wpcHwVZocrqp2z7COa-kdsjBGnWMJXJ5lJVz273V0Wo");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">800</span>
+</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-gray-300">Desert Raider</p>
+</div>
+</div>
+</div>
+<div class="flex shrink-0 flex-col gap-3 border-t border-white/10 p-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-yellow-400 text-black text-base font-bold leading-normal tracking-wider uppercase shadow-[0_0_12px_rgba(250,204,21,0.4)] transition-transform hover:scale-[1.02]">
+<span class="truncate">Purchase Skin</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-wider uppercase transition-transform hover:scale-[1.02]">
+<span class="truncate">Equip Skin</span>
+</button>
+</div>
+</aside>
+</main>
+<nav class="flex shrink-0 gap-2 border-t border-white/10 bg-background-dark px-2 pb-3 pt-2 md:px-4">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-lg bg-primary/20 py-1 text-primary" href="#">
+<span class="material-symbols-outlined text-3xl">person</span>
+<p class="text-xs font-bold tracking-wider">Character</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">destruction</span>
+<p class="text-xs font-medium tracking-wider">Weapons</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">paragliding</span>
+<p class="text-xs font-medium tracking-wider">Glider</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">emoji_emotions</span>
+<p class="text-xs font-medium tracking-wider">Emotes</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">image</span>
+<p class="text-xs font-medium tracking-wider">Loading Screen</p>
+</a>
+</nav>
+</div>
+
+</body></html>

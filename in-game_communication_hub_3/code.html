@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>In-Game Communication Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#00FFFF", // Neon Cyan
+              "background-light": "#F0F0F0", // Off-white (Light Mode BG)
+              "background-dark": "#1C2A4D", // Deep Space Blue (Dark Mode BG)
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+      }
+      .speaking {
+        box-shadow: 0 0 8px 2px #00FFFF;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-[#0a0a0a] font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col items-center justify-center p-4 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxDwNQBA60Mud8R7VjRpw-g1KhjHjgrvoYy0Vnkv02DUQV2_3j859GBUrvGwUZM4gIua8fWao8FawzWKl54j__oDICHaL0v00tNEN_YOzJ08h_Dpls-FxFaWfwov9FB4xsQO8DjCDK5XjoaNiYUu4-2IuqqyCdRpDVtPuufh7NZd9Vj2n8b2nWgntPkagXiM8iuDtK_d6ibVCmkI_qUPlC0SOfAITS2DsgSGocMQWMcI9gLdGR-R32jlLW2kjPeHuQGXzPglcrd168')">
+<div class="flex h-[720px] w-full max-w-md flex-col overflow-hidden rounded-xl border border-primary/20 bg-background-dark/80 backdrop-blur-lg dark">
+<div class="flex-shrink-0 border-b border-primary/20 px-4">
+<div class="flex justify-around">
+<a class="flex flex-col items-center justify-center gap-1 border-b-[3px] border-b-primary pb-[7px] pt-2.5 text-primary w-1/3 text-center" href="#">
+<svg class="h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Party</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 border-b-[3px] border-b-transparent pb-[7px] pt-2.5 text-[#A0A0A0] hover:text-primary/80 w-1/3 text-center" href="#">
+<svg class="h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Club</p>
+</a>
+<a class="relative flex flex-col items-center justify-center gap-1 border-b-[3px] border-b-transparent pb-[7px] pt-2.5 text-[#A0A0A0] hover:text-primary/80 w-1/3 text-center" href="#">
+<svg class="h-6 w-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"></path></svg>
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Messages</p>
+<div class="absolute right-2 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-background-dark">2</div>
+</a>
+</div>
+</div>
+<div class="flex-1 space-y-2 overflow-y-auto p-2">
+<div class="px-4 py-2">
+<p class="text-center text-sm font-normal leading-normal text-primary/70">[Player_Three has joined the party]</p>
+</div>
+<div class="flex gap-3 rounded-lg p-2 hover:bg-white/5">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 flex-shrink-0" data-alt="Player One's alien-themed avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD69_Obnh3-uYjAolOfz3enJpOXR3iQJFmfddFrYfjEstZEFAdSdOolzeua0kKc50PIH1_SQLwvvws0uG9uaun29omi-zU3FycFwKigs2Vre1DV8RrFM0dSOPJThcyngVwtrGk3jCnghFSUWjkkCq8qBBXLNsI0mZpLj9bQ7HM0Mt8wK8loM5gd2XygLRZb2hV_18bOiRvOcG8qxFf_aj8i2Rh30Hrx21Y95dpHI39NkKy6qC3X3HXuGRa0EAhuzgXll15mWG8l4Q7Q");'></div>
+<div class="flex flex-1 flex-col items-stretch gap-1">
+<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+<p class="text-base font-bold leading-tight text-white">Player_One</p>
+<p class="text-sm font-normal leading-normal text-[#A0A0A0]">10:32 PM</p>
+</div>
+<p class="text-base font-normal leading-normal text-[#F0F0F0]">Anyone up for another round?</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-white/50 hover:text-white"><span class="material-symbols-outlined">volume_up</span></button>
+<button class="text-white/50 hover:text-white"><span class="material-symbols-outlined">mic_off</span></button>
+</div>
+</div>
+<div class="flex gap-3 rounded-lg p-2 hover:bg-white/5">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 flex-shrink-0 speaking" data-alt="Player Two's futuristic robot avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBc2Sv4Xs1KiHEJnyVqXWAUNwI3eHxpqKtdi9ddcD1swN6tytDUVTbOxjeLQqKk2KltlZuVfcwh5RTKGZRWzL515jvXvEaJpCxf7idAyow04NNWfvYO5IyW1OBYiJGiRY1-bOYp6zgKDJe7rAJwVbBr-Lbykb_jay0vTkU36Z8yUCcsAlYGlEtHg11RGW0ZqEQj-q-eiU6BqAasQTfoHonBKXZJONigXNtN1almniA7N_Q6-F0S4G0qb7ozlGLFP5Pi5v2enPeICaLs");'></div>
+<div class="flex flex-1 flex-col items-stretch gap-1">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<p class="text-base font-bold leading-tight text-primary">Player_Two</p>
+<span class="material-symbols-outlined text-primary text-base">graphic_eq</span>
+<p class="text-sm font-normal leading-normal text-[#A0A0A0]">10:33 PM</p>
+</div>
+<p class="text-base font-normal leading-normal text-[#F0F0F0]">Yeah, I'm in. Let's go!</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-white/50 hover:text-white"><span class="material-symbols-outlined">volume_up</span></button>
+<button class="text-white/50 hover:text-white"><span class="material-symbols-outlined">mic</span></button>
+</div>
+</div>
+<div class="flex gap-3 rounded-lg bg-primary/10 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 flex-shrink-0" data-alt="User's glowing orb avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdeWVmKtuzIRD7QP9lYMJUGcB2dZv6J64-x-RuZV_vGOSNIbkprVfpdl74zWpjKnCXmyLJhQnQ0cyQvwwIYCpbk12pVEy9P6Nk2cyz4nvONs2QB2yh2TRybOczzNzAS4qHFJ6x95nRCsVM_CALNi54YH-x3qUhSTRmARA-8Z43cGl2lO4EN5izallkyX7_tidSeNrgpF6eq2FLBdO1rGxLETtb_yZPgDdDkT8iu5FjP82YowUzmU9ztyQpk2e3pPSngefbOVf_gx7N");'></div>
+<div class="flex flex-1 flex-col items-stretch gap-1">
+<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+<p class="text-base font-bold leading-tight text-white">You</p>
+<p class="text-sm font-normal leading-normal text-[#A0A0A0]">10:34 PM</p>
+</div>
+<p class="text-base font-normal leading-normal text-[#F0F0F0]">Perfect, starting the match now.</p>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 border-t border-primary/20 bg-background-dark/50 p-3">
+<div class="mb-3 flex items-center justify-between px-1">
+<div class="flex items-center gap-3">
+<span class="text-sm font-bold text-primary">VOICE CHAT</span>
+<label class="relative inline-flex cursor-pointer items-center">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="peer h-6 w-11 rounded-full bg-gray-600 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none dark:border-gray-600 dark:bg-gray-700"></div>
+<span class="ms-3 text-sm font-medium text-gray-300"></span>
+</label>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-white hover:text-primary" title="Voice Settings">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+</div>
+<div class="space-y-3 rounded-lg bg-black/30 p-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 rounded-full bg-black/30 p-1 text-sm text-[#A0A0A0]">
+<button class="rounded-full bg-primary px-3 py-1 text-xs font-bold text-background-dark">Party</button>
+<button class="px-3 py-1 text-xs font-bold hover:text-white">Club</button>
+</div>
+<div class="flex items-center gap-2 rounded-full bg-black/30 p-1 text-sm text-[#A0A0A0]">
+<button class="px-3 py-1 text-xs font-bold hover:text-white">PTT</button>
+<button class="rounded-full bg-primary px-3 py-1 text-xs font-bold text-background-dark">Open Mic</button>
+</div>
+</div>
+<div class="flex items-center gap-3 px-1">
+<span class="material-symbols-outlined text-xl text-primary/70">volume_up</span>
+<input class="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-primary/20" max="100" min="0" type="range" value="75"/>
+<span class="text-sm font-medium text-white">75</span>
+</div>
+</div>
+<div class="mt-3 flex w-full items-center gap-3 rounded-lg border border-primary/30 bg-background-dark/70 px-1 py-1 focus-within:border-primary">
+<input class="flex-1 border-none bg-transparent px-3 py-2 text-base text-[#F0F0F0] placeholder-[#A0A0A0] focus:outline-none focus:ring-0" placeholder="Type a message..." type="text"/>
+<button class="flex h-9 w-9 cursor-pointer items-center justify-center overflow-hidden rounded-md bg-primary text-background-dark transition-colors hover:bg-primary/80">
+<span class="material-symbols-outlined fill text-xl">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

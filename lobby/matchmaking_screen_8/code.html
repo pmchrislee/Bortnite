@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Rewards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#BF00FF",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101022",
+            "gem": "#00E5FF",
+            "coin": "#FFD700",
+            "bling": "#FF4081",
+            "common": "#9D9DB9",
+            "rare": "#4A90E2",
+            "epic": "#9013FE",
+            "legendary": "#F5A623",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          boxShadow: {
+            'glow-primary': '0 0 15px 0px #BF00FF, 0 0 5px 0px #BF00FF inset',
+            'glow-primary-hover': '0 0 25px 3px #BF00FF, 0 0 10px 0px #BF00FF inset',
+            'glow-cyan': '0 0 15px 0px #00E5FF, 0 0 5px 0px #00E5FF inset',
+            'glow-cyan-hover': '0 0 25px 3px #00E5FF, 0 0 10px 0px #00E5FF inset',
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+    }
+    .claim-button {
+      transition: box-shadow 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    }
+    .reward-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 1rem;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex min-h-screen w-full flex-col bg-cover bg-center bg-no-repeat overflow-x-hidden" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC6NIX0N8wUmS4n3c5xhQgyjSd5n9_seSggMboK9F09x_kP9h_z8-Octi9RcLTsBXgRJXYJY-E2Bj6V3IGACysJb_uJYZxWxDgVTWBY0L43DePAbpupeNAlnpcZbNWdWWQKK0fMu6qrNYMyjWn6kQp6VW8ijfXjHl_F0bNTzGZAiZV-nkwmnHJdBI3JVsDAIjWBLEXo6Aio78HKSAo3fqXC8QUnsYL8B0NvRpEiZoSbyIs4-PYMgqOdEzfb6OshOgni7sVcIh6AqVH_");'>
+<div class="absolute inset-0 bg-background-dark/80 backdrop-blur-sm"></div>
+<div class="relative z-10 flex h-full flex-grow flex-col">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<div class="flex size-12 shrink-0 items-center">
+<div class="aspect-square size-10 rounded-full bg-cover bg-center bg-no-repeat ring-2 ring-primary" data-alt="User's glowing purple avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBTFQM0Lq3KPkp91rYShkTZ-DZY6hyXUbfP6z0YIxdSiOTOl1xxcUD70tZQ12oA_STmY8rIWmhjJneTRFhb7op-VgwE5a2aBExPKvtcWyUU_t68RC-1_JtzkPKd1gZ9M0EAhVGNI1IxZoS-zMH2QUwqPMrFXGZttm_v52nsrvbHJV8H13_DlaCE8qkNSr8jKeDuXltxeyxbqBoxg-CjyWFvF0ETwCA9nuIK_ku14uPYq_e22NS_R8NGvOPjYBOIACL3Bgsv4LQnie50");'></div>
+</div>
+<div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-white">PlayerUsername123</h2>
+<p class="text-sm font-medium text-cyan-400">Level 78</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2">
+<div class="flex items-center gap-4 pr-2 text-white">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-coin">monetization_on</span>
+<span>1,250</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-gem">diamond</span>
+<span>500</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-bling">styler</span>
+<span>120</span>
+</div>
+</div>
+</div>
+</div>
+<main class="flex flex-grow flex-col items-center justify-center p-4 text-center">
+<div class="flex w-full max-w-lg flex-col items-center gap-6">
+<h1 class="text-4xl font-bold tracking-tight">Daily Rewards</h1>
+<p class="text-lg text-[#9d9db9]">Come back every day for a new surprise!</p>
+<div class="relative flex aspect-square w-64 items-center justify-center rounded-2xl bg-white/5 p-4">
+<div class="absolute inset-0 z-0 rounded-2xl bg-primary/20 blur-2xl"></div>
+<span class="material-symbols-outlined z-10 text-9xl text-white/50">card_giftcard</span>
+</div>
+<div class="mt-4 flex w-full flex-col items-center gap-4">
+<button class="claim-button flex h-16 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary text-2xl font-bold tracking-wider text-white shadow-glow-primary hover:bg-primary/90 hover:shadow-glow-primary-hover disabled:cursor-not-allowed disabled:bg-slate-600 disabled:shadow-none">
+              REVEAL REWARD
+            </button>
+<div class="flex flex-col items-center">
+<p class="text-sm uppercase tracking-widest text-[#9d9db9]">Next Reward In</p>
+<p class="text-2xl font-semibold text-white">23:45:12</p>
+</div>
+</div>
+</div>
+<div class="mt-12 w-full max-w-lg">
+<h2 class="mb-4 text-xl font-bold">Potential Rewards</h2>
+<div class="reward-card-grid">
+<div class="flex flex-col items-center gap-2 rounded-lg bg-white/5 p-3">
+<span class="material-symbols-outlined text-4xl text-coin">monetization_on</span>
+<p class="font-semibold">Coins</p>
+<p class="text-xs font-medium text-common">COMMON</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-white/5 p-3">
+<span class="material-symbols-outlined text-4xl text-gem">diamond</span>
+<p class="font-semibold">Gems</p>
+<p class="text-xs font-medium text-rare">RARE</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-white/5 p-3">
+<span class="material-symbols-outlined text-4xl text-bling">styler</span>
+<p class="font-semibold">Bling</p>
+<p class="text-xs font-medium text-epic">EPIC</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-white/5 p-3">
+<span class="material-symbols-outlined text-4xl text-legendary">pets</span>
+<p class="font-semibold">Pet Skin</p>
+<p class="text-xs font-medium text-legendary">LEGENDARY</p>
+</div>
+</div>
+</div>
+</main>
+<div class="sticky bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-background-dark/80 backdrop-blur-lg">
+<nav class="flex h-20 items-center justify-around px-4">
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-xs font-medium">Lobby</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="text-xs font-medium">Battle Pass</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">redeem</span>
+<span class="text-xs font-bold">Daily Reward</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-xs font-medium">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+
+</body></html>

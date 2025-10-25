@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Rewards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1111d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'spin-wheel': 'spin 8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden text-gray-800 dark:text-white">
+<!-- Top App Bar -->
+<header class="flex items-center p-4">
+<div class="flex size-12 shrink-0 items-center justify-start text-gray-800 dark:text-white">
+<span class="material-symbols-outlined text-3xl">redeem</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Daily Rewards</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-transparent text-gray-800 dark:text-white">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 flex-col items-center justify-center px-4 pb-8">
+<!-- Headline Text -->
+<h1 class="tracking-light text-[32px] font-bold leading-tight text-center pb-2 pt-4">SPIN TO WIN!</h1>
+<!-- Body Text -->
+<p class="text-base font-normal leading-normal text-center max-w-sm text-gray-600 dark:text-gray-400">Spin the wheel to claim your free reward once a day. Come back tomorrow for another chance!</p>
+<!-- Reward Wheel -->
+<div class="relative w-full max-w-sm aspect-square my-8 flex items-center justify-center">
+<!-- Pointer -->
+<div class="absolute -top-3 left-1/2 z-10 -translate-x-1/2">
+<div class="w-0 h-0 border-x-8 border-x-transparent border-t-[16px] border-t-primary"></div>
+</div>
+<!-- Wheel image -->
+<div class="absolute w-[95%] aspect-square">
+<img alt="A colorful spinning wheel with icons for various in-game rewards like coins, gems, and skins." class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoqOhngWBGdOVCocQGPCT4EPB813qGD2R21yDFnM1zItdZHl-_dqRcBiwDskkEjQwoPVephQ0p6P0Y0tm4FoSdGbFvZvtlnqwPJGvHuB45gTSU0kgdE53Y0xqkQ35pw1hpYEqr4n-j8aFXegNqagByG_Zy6cCgpdrEjzPaGG34g-K764ll8Vc4SO8HGEQ0uEbcyzYcY3S3rFEsRoP7_pVDdKxf6Wq5pwhRb6XpHR9irmJ8yWxNn_0FmuFc_H0dMUOCkrb031Sv2EpR"/>
+</div>
+<!-- Center Button (Placeholder over image) -->
+<div class="w-16 h-16 rounded-full bg-background-dark border-2 border-primary shadow-lg"></div>
+</div>
+<!-- Spin Button -->
+<div class="w-full max-w-xs px-4 py-3">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-5 flex-1 bg-primary text-white text-lg font-bold leading-normal tracking-[0.015em] shadow-lg shadow-primary/30 hover:bg-primary/90 transition-colors">
+<span class="truncate">SPIN!</span>
+</button>
+</div>
+<!-- Countdown Timer & Reward Odds -->
+<div class="mt-6 text-center">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Next Spin in:</p>
+<p class="text-2xl font-bold tracking-wider text-gray-800 dark:text-white mt-1">23:59:10</p>
+<button class="mt-4 flex items-center justify-center gap-2 mx-auto text-sm text-primary/80 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-base">info</span>
+<span>Reward Odds</span>
+</button>
+</div>
+</main>
+</div>
+</body></html>

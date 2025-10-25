@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Building Mode UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0091ff", /* Electric Blue - Changed to a more modern, vibrant blue */
+              "accent": "#00ff95", /* Neon Green */
+              "warning": "#ff3b30", /* Holographic Red */
+              "background-light": "#f6f6f8",
+              "background-dark": "#101022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-image: url('https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-dark/50">
+<div class="relative flex h-screen w-full flex-col text-white">
+<!-- Top Bar: Mode Indicator -->
+<header class="absolute top-0 left-0 right-0 p-4">
+<div class="flex items-center justify-center">
+<p class="font-display text-white text-base font-normal leading-normal px-4 py-2 bg-black/30 backdrop-blur-md rounded-lg border border-white/10">Building Mode</p>
+</div>
+</header>
+<!-- Main UI Overlay -->
+<main class="flex-grow flex items-end justify-between p-6 md:p-8">
+<!-- Left Side: Weapon/Tool Slot & Toggle -->
+<div class="flex flex-col items-start gap-4">
+<div class="flex flex-col items-center gap-3 bg-black/30 backdrop-blur-md rounded-xl p-3 border border-white/10">
+<div class="w-16 h-16 bg-center bg-no-repeat aspect-square bg-cover rounded-lg border-2 border-primary/50" data-alt="Slot for equipped pickaxe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQaKPiMWzj3vHpQdJKUqoZ_YZUMIw-RV3csO6JJ1JI-0bv3GGOBD962i4ml_tbOQBqBIjZN3f9asyNzxBl5aND2rfdeJrVyaoyNJgUfdq8OzF0WmYHjIi3o2lm5YMAen8xK50wrplT2qsALnY5s4I9lZz4Elok5GC19H4iE0_G-5MDzpvV-3OQG9rDqKfcqDmoG-zcTgKSffOYnG0etvrpNC2s-uiyw69Mb3Mfq0bFs3EHJlbxuBtrQ1zt-ZNXe1X1UDp4JM7HJqvs");'></div>
+<button class="flex items-center justify-center h-12 w-12 cursor-pointer overflow-hidden rounded-lg bg-primary text-white transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-3xl">construction</span>
+</button>
+</div>
+</div>
+<!-- Right Side: Building Pieces, Materials, and Actions -->
+<div class="flex flex-col items-end gap-6">
+<!-- Building Piece Selector (2x2 Grid) -->
+<div class="grid grid-cols-2 gap-3 bg-black/30 backdrop-blur-md p-3 rounded-xl border border-white/10">
+<!-- Wall -->
+<div class="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg bg-primary/20 border-2 border-accent transition-transform hover:scale-105 active:scale-95 ring-2 ring-accent/50 shadow-lg shadow-accent/20">
+<span class="material-symbols-outlined text-4xl text-accent">view_quilt</span>
+</div>
+<!-- Floor -->
+<div class="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg bg-primary/20 border-2 border-primary/50 transition-transform hover:scale-105 active:scale-95 hover:border-accent/50">
+<span class="material-symbols-outlined text-4xl text-white/80">square</span>
+</div>
+<!-- Ramp -->
+<div class="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg bg-primary/20 border-2 border-primary/50 transition-transform hover:scale-105 active:scale-95 hover:border-accent/50">
+<span class="material-symbols-outlined text-4xl text-white/80" style="transform: rotate(-45deg);">signal_cellular_alt_2_bar</span>
+</div>
+<!-- Roof -->
+<div class="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg bg-primary/20 border-2 border-primary/50 transition-transform hover:scale-105 active:scale-95 hover:border-accent/50">
+<span class="material-symbols-outlined text-4xl text-white/80">change_history</span>
+</div>
+</div>
+<!-- Material Counters -->
+<div class="flex flex-col gap-3 min-w-[180px] bg-black/30 backdrop-blur-md p-3 rounded-xl border border-white/10">
+<div class="flex items-center justify-between gap-4 rounded-lg px-4 py-2 border border-primary/30 bg-primary/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">forest</span>
+<p class="text-white text-base font-medium leading-normal">Wood</p>
+</div>
+<p class="text-white tracking-light text-xl font-bold leading-tight">500</p>
+</div>
+<div class="flex items-center justify-between gap-4 rounded-lg px-4 py-2 border border-primary/30 bg-primary/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">widgets</span>
+<p class="text-white text-base font-medium leading-normal">Metal</p>
+</div>
+<p class="text-white tracking-light text-xl font-bold leading-tight">320</p>
+</div>
+<div class="flex items-center justify-between gap-4 rounded-lg px-4 py-2 border border-warning/50 bg-warning/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-2xl">flare</span>
+<p class="text-warning/90 text-base font-medium leading-normal">Alloy</p>
+</div>
+<p class="text-warning tracking-light text-xl font-bold leading-tight">15</p>
+</div>
+</div>
+<!-- Action Button ("Place") -->
+<div class="flex justify-end">
+<button class="flex h-20 w-20 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-accent text-background-dark shadow-lg shadow-accent/30 transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-4xl">add</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

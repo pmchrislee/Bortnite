@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coin Store</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1111d4",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center p-4 pb-2 justify-between sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm z-10">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white text-2xl">arrow_back</span>
+</button>
+<h1 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">COIN STORE</h1>
+<div class="w-10"></div> <!-- Spacer -->
+</header>
+<!-- Stats: Player's Currency Balance -->
+<section class="flex flex-wrap gap-4 p-4 pt-2">
+<div class="flex min-w-[158px] flex-1 items-center gap-4 rounded-xl p-4 bg-white/5">
+<img alt="Gold coin icon" class="w-10 h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjsK1qj5RGvW96ztrTH1Lv7vnmQ6LNKWCfkKUPsZPZuTC8eRlgI6xsydI1HdU607pdWgW1yoaS-xvnn4Vhs6MuKdDk5djesksdynFVYFnkPZzHEwImUjwN26FontAusBAGmQwJUAhujeoUVVMIhvbLFgno3e1OlkI6-8NIhjGU6A0JE4cn63IUydnykM4V1qyu4T14CfuNbdmVj92QkFL67KgbdlKSeFCzzxtagcVzGPUjN8UvMLSpaoEObvnThtCcJz9COQSkeYgk"/>
+<div class="flex flex-col">
+<p class="text-white/70 text-sm font-medium leading-normal">COINS</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">1,250</p>
+</div>
+</div>
+<div class="flex min-w-[158px] flex-1 items-center gap-4 rounded-xl p-4 bg-white/5">
+<img alt="Blue gem icon" class="w-10 h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1_obYPJzzGPPzLKR2s7lXK3Sm_d8ObPLrAJSGkgzzHWXxTpItLOflkxJf3Z0P5avZl0QFlkZscRlc0cTVaGoAWv-gL_xIOgMIb2C-KsWxOFa8CyawOBoLlDz0TPLiL5lshteNU4rIF8V0GhDZwKZCPAjg-tL_PJ0Ed1w2tIpv96HmiWw7Y0NB094prX8GnvzA5Vf5QTXNOjcnQFtb6M9OYBzQcIVv3uS_jqRx6fmRFLltn2a4tiYD0K2FUoECaYoGHP9BVbOmeeB2"/>
+<div class="flex flex-col">
+<p class="text-white/70 text-sm font-medium leading-normal">GEMS</p>
+<p class="text-white tracking-light text-2xl font-bold leading-tight">800</p>
+</div>
+</div>
+</section>
+<!-- Coin Packs List -->
+<main class="flex-1 px-4 space-y-4">
+<!-- Card 1: Pile of Coins -->
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center bg-[#1c1c27] overflow-hidden">
+<div class="w-full @xl:w-48 h-32 @xl:h-full shrink-0 bg-center bg-no-repeat bg-cover" data-alt="A small pile of shiny gold coins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBx0WKSRg73VVLENsPQWxFwP_ALAj3Z0RQqbuY1T5H4rPGaCYyrdj8r0AeNMjqsejOax-HpX8ExirAG2dEB8Arik6GzCDZYkcZ4JujGyR8xUasYWNIDUHHBo2gz_YMWFFI4hjPWQNqpHTxLqeeeR1pWLENDXbBh8iWFbzjtWK-UekW3bPxneweWrTx3iqDURDwwO7cJXQwQkARIwQGpR7DnC941L5nzEQ6kvkwITHi7tBUwNDhJYnaeHA36-pOmPGhXykfhrzSGTxH1");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Pile of Coins</p>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-[#9d9db9] text-base font-normal leading-normal">1,000</p>
+<p class="text-[#6cffc5] text-sm font-bold leading-normal">+10% BONUS</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-base font-bold leading-normal hover:bg-primary/90 transition-colors">
+<img alt="Blue gem icon" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7wgNg50X4ByqDVcp5MCRGo649Uv53H0Q7lf29PnFR_NEZ7arEXQC3YC7i7CDJnZ8FWDrpNcvoanNVv-5JA0sd33Rihsp14sYi7GbQJSa4hlQWymtGNy7BkYYWueKfwPkcVRM0wmU7FspfcLXN_Ehhh929EusfEkecOuC5OHGfffVCU3rF-RR828w5gwBW0J_HtJxP4zHek0Zm2hDVVC8WvTcZblqayhfAE6XktCwYB_d8Qh1MrWcbSdC7lQyENrKf-SGhRMJv4IiB"/>
+<span class="truncate">500</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Sack of Coins (Most Popular) -->
+<div class="relative flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center bg-[#1c1c27] overflow-hidden border-2 border-primary shadow-lg shadow-primary/20">
+<div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg">MOST POPULAR</div>
+<div class="w-full @xl:w-48 h-32 @xl:h-full shrink-0 bg-center bg-no-repeat bg-cover" data-alt="A burlap sack overflowing with gold coins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9Uwm4uD0asW5_eRgcF9l_0yrtns3uITdBXTVue34LwGvsJdXhK1R66ZY2gJeydQu_eVyWeXJrXnIcSwVAgcBKxPoTCyIVpAMqyuF827KtivE4hJEQZnQZkpPHL6zF21EtqMigcJXXER1917-RNK3p680aMHd06DfXlCXiHw2l536txNv-RnxEPt8qrIW6Q05w4yVO-blFuPMVIBAhLt7kgDSYox7lcEje3mA3jd2okGHhi31Rdib2V1L1kYUSBleQ7bK9yNNA3AVJ");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Sack of Coins</p>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-[#9d9db9] text-base font-normal leading-normal">2,500</p>
+<p class="text-[#6cffc5] text-sm font-bold leading-normal">+15% BONUS</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-base font-bold leading-normal hover:bg-primary/90 transition-colors">
+<img alt="Blue gem icon" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjzvVSGb5SDi5Sk5ygv_Vtum4oRW1NJ5R0bCRB1-QSW22KpgHqBGmqVjw2xLiVrfBwjCJO_cflktbY7MtpFjowJAG26nRPhYrQz_TszbU_tcV7CelP0c60rQ0P9c37QK86hwti9BgwHeJTcs95ZaJ-2iGHXi2FblG7KFM1YB4UmE8n7F4RfaC0RtiyhDulEi0iS7Qyk_1gIDiv1c9m4F6TGtWHqWk5Na0cOaTA7DjrmZtMzeMXgi7clWvvKzUPO9f05p3VhJFYrTFL"/>
+<span class="truncate">1,000</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Chest of Coins -->
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center bg-[#1c1c27] overflow-hidden">
+<div class="w-full @xl:w-48 h-32 @xl:h-full shrink-0 bg-center bg-no-repeat bg-cover" data-alt="A wooden treasure chest filled with gold coins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHENsgrVCp_VJR9uJpiiLPyD6a9kZxC2Ffndl0WvRquNq3-theV6lBELhC1eJqZN0GtvlQanOjuGK8uzulYXsvAVCEgq6uVY30ClxCAj1HmQSmLctMFJSaCtUf82LfOkMnMa4yalfziwWkl23PiVKsWk2rdaRtEySYQYgL6Lpl1KLr4xqH9d1-boend9nfca5AHdTX7LnV7NgfPKP4Lf6Too5iGRFFJSKsFtUAABIzP2PlugQS6zYs72QDlAA6pAzN1wU2_8fDlj0Q");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Chest of Coins</p>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-[#9d9db9] text-base font-normal leading-normal">7,000</p>
+<p class="text-[#6cffc5] text-sm font-bold leading-normal">+20% BONUS</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-base font-bold leading-normal hover:bg-primary/90 transition-colors">
+<img alt="Blue gem icon" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbzIgJyaIjyZx44C7gJzzQDGx4-u0svgwTIobWRsNNP8zp8dzmg4pG-Qru-ovc0az4vIcZb3YG0rVswjIUzRms0DJ3Qa4ks9Oe8zLvKG_HRFhHo6caMV_Y_Ljo7Xbl3sb88Oxn-1DcKLTjN1-eppc-tPuDZDZWvL9ANi-BQsNhmKLjZI9tbxyxIuFLJYi8i9FxHQMCJDK_ZSbDvqQ9UyX-GO8hLPLPjEnem1_FrBaxZq5tJfzSpL7tcwza4eO53RTcEg_g_5PtIBrT"/>
+<span class="truncate">2,500</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Cart of Coins (Best Value) -->
+<div class="relative flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center bg-[#1c1c27] overflow-hidden border-2 border-[#ffc700]">
+<div class="absolute top-0 right-0 bg-[#ffc700] text-black text-xs font-bold px-3 py-1 rounded-bl-lg">BEST VALUE</div>
+<div class="w-full @xl:w-48 h-32 @xl:h-full shrink-0 bg-center bg-no-repeat bg-cover" data-alt="A wooden mine cart overflowing with a huge mound of gold coins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkbjGssHbiLgItJMtJ-WnvRwfzshximRY7UACDXqgjphM4IV9ZUVxLnBp6ALLGD_TM6HVtOt3HtrzqLv9jqzUeH0jodBv8lXQFMuDE9-u03NXtNalODCEOOWoh6vMqzukNGjCzgcbkmlt7rohr0gEuo8aQ65QtpHpUyA7-jpg3ST_xOULzUUkGY7DfZC6EqBY5FhhqlsY8N37CgH6_PeODew3S3GD03c5InuWLTlYUEAAkODjox4q51FGm7_0wgnmKhQUpyd8cmWOx");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Cart of Coins</p>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-[#9d9db9] text-base font-normal leading-normal">20,000</p>
+<p class="text-[#6cffc5] text-sm font-bold leading-normal">+25% BONUS</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-base font-bold leading-normal hover:bg-primary/90 transition-colors">
+<img alt="Blue gem icon" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCG4_iM5HlUzB3nRCUzEo8LLhRICRJvSG-5CpxputrhUG5RddUnJkocrv10xvscaSlF3yCdTOe8xkaCwMQ0FiawK2f81B-X0BceNygiTzQTt8A9EH20L5d-C4-DlxKL9cCapUtJISgnYT4Qm9KyJGeoXdVVk8y6F4tPIYy4dAdmS_Vf0ptnzGqfYdBQOVz3o6VpmjEDXnuFDm1QI-KUqmvfvJlM6uP59iQQqFj9kiW9vhBwGgkPZwxo0tIHzRAhHHaFcS3QVNxuiQR"/>
+<span class="truncate">5,000</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer / "Get More Gems" CTA -->
+<footer class="sticky bottom-0 p-4 mt-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<button class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-primary/20 text-white text-base font-bold leading-normal hover:bg-primary/30 transition-colors">
+<span class="truncate">Get More Gems</span>
+<span class="material-symbols-outlined ml-2">arrow_forward</span>
+</button>
+</footer>
+</div>
+</body></html>

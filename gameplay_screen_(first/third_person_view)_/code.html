@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>In-Game HUD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00FFFF",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .hud-bg {
+            background-color: rgba(20, 20, 25, 0.75);
+        }
+        .clip-path-hexagon {
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative w-full h-screen bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDVWojRA6H6-FK-LDo8zH0YfX3UG8L73SF8UNep7f5YpNW8D3Gg9HkSzdCXomcN5LbW2s55TrE_rwj9zT8Tq7RukLDgHfwMMSHHRYFnp8vwV1ImLer1CLiTzAQRsJ6RqkdBUxOWfz8yqPFx4VWrOEVg3tPj8qQoNd2umeK2fxgCqli396sOAbuIdXhL3iQKWcYK9Usij4kfncInYZpc5EUi2vlVIpnaD-vKJlGlCc56QolOjI3ozqR5yNJWwpSpyGfBLaEMmWp0tLqs');">
+<!-- Overlay for HUD elements -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 text-white">
+<!-- Top Section: Stats, Map, Game State -->
+<div class="flex items-start justify-between w-full">
+<!-- Top-Left: Player Vitals & Team Status -->
+<div class="flex items-start gap-4">
+<!-- Team Status -->
+<div class="flex flex-col gap-2 pt-2">
+<!-- ListItem for teammates -->
+<div class="flex items-center gap-2 p-2 rounded-lg hud-bg min-w-[180px]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-10 w-10" data-alt="TeamMate01 avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDh2nkXAOB-8ziERKV8u_OH6p4_BPfZwQIaU4ZNWZCR7oxbaVXNCUt0OjhmPGOaX2eHaBcT-tI82NzaUZ7uapXE8ImZNsfVZexY00XlS0CvPtpkdZKnmglrIvLbTX9NmcQuDSSly14e5penJlEVJZXt0L20epVwreaQRqmgo0OZAaSj9cypfH4jjGr_GttuCijZa-79Lo3DnF_RzqNXVV4SPO1erndHivBBin8ckgl7mcVFWuab6_gdXDVEi4yly0a_0yEETe1FqgSm");'></div>
+<div class="flex-1">
+<p class="text-sm font-medium leading-tight">TeamMate01</p>
+<div class="w-full h-1 mt-1 rounded-full bg-slate-600">
+<div class="h-1 rounded-full" style="width: 80%; background-color: #39FF14;"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg hud-bg min-w-[180px]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-10 w-10" data-alt="TeamMate02 avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDiPmJkEcULUKBroYsNehKmq1g2cx3Wai3rbNHmt0Vs5SSjnmfJdT7xSwpnCeki8g77TqmHu4nvAKJH1N5ThhK8l2Dn53IBNWIZLrT3ys4509KQZvlCfCvHx1JXAM11oHDFQFGEc3-Xrp3wwNE3XRVo5MgO6ypoCgdAvzvFDowBAry9JPJ4gsDbFKN5kVgfIwiwolI3xdbLwI0p32DI9ypbrWVs4NB3p9QzCArVZLfEYtzcu_TikmE8rxZQfzHt5RfHMiMh4kynjHYZ");'></div>
+<div class="flex-1">
+<p class="text-sm font-medium leading-tight">TeamMate02</p>
+<div class="w-full h-1 mt-1 rounded-full bg-slate-600">
+<div class="h-1 rounded-full" style="width: 100%; background-color: #39FF14;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Player Status -->
+<div class="flex flex-col gap-3 p-3 rounded-lg hud-bg w-64">
+<!-- Health Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium leading-none">Health</p>
+<p class="text-xs font-normal leading-none">100</p>
+</div>
+<div class="h-2 rounded-full bg-black/30"><div class="h-2 rounded-full" style="width: 100%; background-color: #39FF14;"></div></div>
+</div>
+<!-- Shield Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium leading-none">Shield</p>
+<p class="text-xs font-normal leading-none">75</p>
+</div>
+<div class="h-2 rounded-full bg-black/30"><div class="h-2 rounded-full" style="width: 75%; background-color: #00BFFF;"></div></div>
+</div>
+</div>
+</div>
+<!-- Top-Center: Game State -->
+<div class="flex flex-col items-center gap-2 p-3 rounded-lg hud-bg">
+<p class="text-lg font-bold text-primary tracking-widest">ZONE COLLAPSING</p>
+<div class="flex items-center gap-6 text-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base">timer</span>
+<span>2:45</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base">groups</span>
+<span>24</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base">person_remove</span>
+<span>3</span>
+</div>
+</div>
+</div>
+<!-- Top-Right: Minimap -->
+<div class="flex flex-col items-end gap-2">
+<div class="w-48 h-48 border-2 rounded-full border-primary/50 hud-bg">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover rounded-full" data-location="Alien Planet" style='background-image: url("https://placeholder.pics/svg/300"); opacity: 0.6;'></div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg hud-bg hover:bg-primary/50">
+<span class="material-symbols-outlined">3p</span>
+</button>
+</div>
+</div>
+<!-- Center Section: Reticle & Contextual Prompt -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<!-- Reticle -->
+<div class="w-1.5 h-1.5 bg-primary rounded-full"></div>
+<!-- Contextual Prompt -->
+<div class="flex items-center gap-2 p-3 mt-8 rounded-lg hud-bg">
+<span class="font-bold text-black bg-white rounded-md px-2 py-0.5 text-sm">E</span>
+<p class="text-sm">Pick up Alien Rifle</p>
+</div>
+</div>
+<!-- Bottom Section: Controls, Weapons, Building -->
+<div class="flex items-end justify-between w-full">
+<!-- Bottom-Left: Joystick -->
+<div class="relative w-40 h-40">
+<div class="absolute inset-0 border-2 rounded-full border-white/20"></div>
+<div class="absolute w-20 h-20 transform -translate-x-1/2 -translate-y-1/2 bg-white/20 rounded-full top-1/2 left-1/2"></div>
+</div>
+<!-- Bottom-Center: Weapon & Utility Hotbar -->
+<div class="flex overflow-visible [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden items-end">
+<div class="flex items-end p-2 gap-3 hud-bg rounded-xl">
+<div class="flex flex-col items-center gap-2 min-w-20 opacity-60">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-contain" data-alt="Shotgun icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC83btsDsNa2GIrU0uRQorAXMGTraoizgIXH3fwZ-oNJmJZKBnSzRTOxlYCHjmpwkxAMaEVLTFQRlfPirsEA7OTioT7JzyPX7xk5yFFCzZURItPdSDccILef70Sh_WGC5torYl4Le6o0MDSQhh73zuuQlnKrM0hY3fvxRARjPH8ImDKYMnLopHy4heI8x-OFaCpt7q8yQdDOX-1SNEZKKkt6Jcb8dcA0xOlKPI9_tM5iFeVbz-VcV2UOSsoE_42xAHiwyd9Q1QpP9Xk");'></div>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-24 transform -translate-y-3">
+<div class="w-full p-2 border-2 rounded-lg border-primary bg-black/50">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-contain" data-alt="Assault Rifle icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD2-X0ybcTGN99PL6zI_JgUttgG1cVI9VLedF3nIUzXybjUMYrB9yAKt7bXQ6p3yveSHCBXvi-LBESbwcXPxBYFQkbbs8U-Sg5_pKQKsKklGycBlNGpOtVYeSUVxzOsQEt9K7H96edo-bBO6FO8JZnp1HDoxVJ0Zw6bs2tNH8YBWMVhxP9V79zpzm8QkQvmZIN49H8E2n8LorNpNa9iCzIepKM4ukDWoGd3EG171gNQwxqDIv5m4od-sszfUXliapE5ARiat8gEWMUA");'></div>
+</div>
+<div>
+<p class="text-base font-medium leading-none text-center text-white">Xenon Rifle</p>
+<p class="text-sm font-normal leading-none text-center text-slate-300">30 / 120</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-20 opacity-60">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-contain" data-alt="Sniper icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAETvGUiPAhLvL03Sixp-WZE2RUMMIaKhN0l7fzm2Mm7M9JytxlhJ2153WYpI5eaN8iNuziAJqa-YTFhTTVu5xUQQDN3n96Gc1-ytBwgWTvkZsiB8OpSmBh3ismdlMagtPQxHV9PJQ7M-kZKcdOV1U47N8JnnglJ430Gk95HZFLWsoEFkNmGIBQ3IDPnELTCfqrXSAZ3pOkk_I9WlW_SoZioifbDDr0Ue3CVHzh2uubsqF9375pQ1MF01vmAHnEnxH1EV89VXxRUdGg");'></div>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-20 opacity-60">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-contain" data-alt="Medkit icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9QLFpaueNgomPlIYs9y0IvFDvnWzcKHpxBW-6CoAoLyg2wupaDCNifFlzPOX1DKtGigecTo5LPVUDA5BFQFZPupIoq2FBMywiNi5eRzzl2HH_GQPP8txumQBu23lMk2k5PJBbtCfA-pS2Gq-TNY8b4IahOVC5n-GTHgPM8LS63sAb_4fKbUCTSBi1YXQAEK_7hWAtUU6Q64qAjT1kytyZzJWJsXMynmLUpswdhewuLCXJDDpr3UKLcgeBloZOGmmf_qBdPL0rhGos");'></div>
+</div>
+</div>
+</div>
+<!-- Bottom-Right: Action & Build Buttons -->
+<div class="flex items-end gap-4">
+<!-- Building HUD -->
+<div class="flex flex-col items-center gap-2">
+<div class="flex items-center gap-2 p-2 rounded-lg hud-bg">
+<span class="material-symbols-outlined text-primary">grid_view</span>
+<span class="text-sm font-semibold">500</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg hud-bg">
+<span class="material-symbols-outlined text-primary">change_history</span>
+<span class="text-sm font-semibold">320</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg hud-bg">
+<span class="material-symbols-outlined text-primary">square</span>
+<span class="text-sm font-semibold">150</span>
+</div>
+<button class="flex items-center justify-center w-12 h-12 mt-2 rounded-lg bg-primary/80 hover:bg-primary">
+<span class="material-symbols-outlined">construction</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="relative grid w-48 h-48 grid-cols-3 grid-rows-3">
+<button class="absolute left-0 w-14 h-14 top-1/2 -translate-y-1/2 rounded-full hud-bg flex justify-center items-center hover:bg-primary/50">
+<span class="material-symbols-outlined">ads_click</span>
+</button>
+<button class="absolute top-0 w-14 h-14 left-1/2 -translate-x-1/2 rounded-full hud-bg flex justify-center items-center hover:bg-primary/50">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<button class="absolute bottom-0 w-14 h-14 left-1/2 -translate-x-1/2 rounded-full hud-bg flex justify-center items-center hover:bg-primary/50">
+<span class="material-symbols-outlined">arrow_downward</span>
+</button>
+<button class="absolute right-0 w-14 h-14 top-1/2 -translate-y-1/2 rounded-full hud-bg flex justify-center items-center hover:bg-primary/50">
+<span class="material-symbols-outlined">replay</span>
+</button>
+<button class="absolute w-24 h-24 transform -translate-x-1/2 -translate-y-1/2 border-2 rounded-full top-1/2 left-1/2 border-primary/50 bg-primary/30 flex justify-center items-center text-primary text-3xl hover:bg-primary/50">
+<span class="material-symbols-outlined text-4xl">local_fire_department</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

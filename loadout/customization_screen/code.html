@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Loadout Customization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41111",
+              "background-light": "#f8f6f6",
+              "background-dark": "#181111", // Changed from #221010 to match provided components
+            },
+            fontFamily: {
+              "display": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined text-white">menu</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Loadout 1</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-white">share</span>
+</button>
+</div>
+</div>
+<!-- Main Navigation Tabs -->
+<div class="pb-3 px-4">
+<div class="flex border-b border-[#543b3b] justify-between">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-white pb-[13px] pt-4 flex-1" href="#">
+<p class="text-white text-sm font-bold leading-normal tracking-[0.015em]">Weapons</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#b99d9d] pb-[13px] pt-4 flex-1" href="#">
+<p class="text-[#b99d9d] text-sm font-bold leading-normal tracking-[0.015em]">Operator</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#b99d9d] pb-[13px] pt-4 flex-1" href="#">
+<p class="text-[#b99d9d] text-sm font-bold leading-normal tracking-[0.015em]">Equipment</p>
+</a>
+</div>
+</div>
+<!-- Primary/Secondary Toggle -->
+<div class="flex px-4 py-3">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#392828] p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#181111] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#b99d9d] text-sm font-medium leading-normal">
+<span class="truncate">Primary</span>
+<input checked="" class="invisible w-0" name="weapon-type" type="radio" value="Primary"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#181111] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#b99d9d] text-sm font-medium leading-normal">
+<span class="truncate">Secondary</span>
+<input class="invisible w-0" name="weapon-type" type="radio" value="Secondary"/>
+</label>
+</div>
+</div>
+<!-- 3D Model Viewer -->
+<div class="flex w-full grow bg-background-light dark:bg-background-dark @container py-3">
+<div class="w-full gap-1 overflow-hidden bg-background-light dark:bg-background-dark @[480px]:gap-2 aspect-[3/2] flex">
+<div class="w-full bg-center bg-no-repeat bg-contain flex-1" data-alt="3D model of an assault rifle with attachments" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAl2C7TOAkWjKiqmWviSzAJDu0GdanXvxs0j8Se2Fzny5JSena-SGP5_5awMNWYGA2LlqFdW0xEW3boga-sD33Odc8Ukfol60ViF2D428YtYjnDRuXe4ktiOSE7E03JdOUiPmoo7j3q6MhS2IJn2fVEV_YO6ZeQktLsz1enK89NKw83UpjsXS1olvUm2QLp5MwWWHOeQr8hnPMWbnpjF-mcuubgAfPKBdHXL9mz3Ki6AW4NfWWILc4onYEW8adVFtAUAvhU_9QrcIVl");'></div>
+</div>
+</div>
+<!-- Stats Panel -->
+<div class="px-4 py-2">
+<div class="grid grid-cols-2 gap-x-6 gap-y-2">
+<div class="flex items-center justify-between">
+<p class="text-sm text-[#b99d9d]">Damage</p>
+<div class="w-24 h-1.5 bg-[#392828] rounded-full">
+<div class="w-[70%] h-full bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-[#b99d9d]">Fire Rate</p>
+<div class="w-24 h-1.5 bg-[#392828] rounded-full">
+<div class="w-[85%] h-full bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-[#b99d9d]">Mobility</p>
+<div class="w-24 h-1.5 bg-[#392828] rounded-full">
+<div class="w-[60%] h-full bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-[#b99d9d]">Control</p>
+<div class="w-24 h-1.5 bg-[#392828] rounded-full">
+<div class="w-[50%] h-full bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="px-4 py-2">
+<hr class="border-t border-[#543b3b]"/>
+</div>
+<!-- Attachment Slot Grid -->
+<div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
+<div class="flex flex-col gap-3 pb-3">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg bg-[#392828]/50 border-2 border-primary" data-alt="Holo Sight attachment thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDXxu7iamv8XvAU6ywH6j_KAR5ZH-BDqOKsq_g9G8Pev5wqihY615JhMk6Y58c5X56nv3FDpzUAYrSspaA2kpYERtnc21vztiDKQ3oZsbnj0WKiR-PLaR-sggBXjagf61KQJsDbun0bxT-fM-2WI1FBqFODf4rVetiwWXtiJZwns04X9eThensA7ePGStnMIC_y5vYZqFyJhUEtQI1GqZZii6sAVL5N7bNCjfFu2Wzav1y9u3fb1WNMFKot-oEGmF3mwsSnYAtXuLcc");'></div>
+<div>
+<p class="text-white text-base font-medium leading-normal">Optic</p>
+<p class="text-primary text-sm font-normal leading-normal">Holo Sight</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg bg-[#392828]/50 border-2 border-transparent" data-alt="Suppressor attachment thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuABaB1TutMEtV5rjVRp_BLqm2XEx8daLYz3Q0zxgXHtXe3MoJkDkeljNH-L4-QNSG28nckbN8unmusOxptawijbzbJXdn4sgSCvV1RPbx8pI0ca7YhR6l7Leux8_hj8Rj4u5V6oDBM6cd2G3rxZFknUQrQ57_cC_crXCGHNrHMgAdVx4uU2P-73_lHoPOwGf7lME6W-mpYOBNEN6En4IAMTZ1W89z6hwFXpa9F_GkTzY07MC9a3BcW_syumzxt5jdAfUQ-FFIiOLFhF");'></div>
+<div>
+<p class="text-white text-base font-medium leading-normal">Muzzle</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Suppressor</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg bg-[#392828]/50 border-2 border-transparent" data-alt="Vertical Grip attachment thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCon-iyB1fNBqPZqkKaImMRGOGq9_tVoxjDVpfmSyhQ1JrqAbhVEldBJIwDu6XFW5enT6i8npfo9VeBJrgm4SMuOJtfPiCmJAzxIFujzOY3UmP3zHPb2f2ySTyIl24qg2S4dZeU__czZGriYvpZ28nFyofdapZUym_S7s84u_uTO8pvFLvyf8ogy9Shw_4kFkHo_o36rihwAMiyzzNZOCvSTPrtJOr3bRotQYnrsxUQjT0FU6XIW08TkNAN1n5fnUps_y-Ih9RGq6WI");'></div>
+<div>
+<p class="text-white text-base font-medium leading-normal">Underbarrel</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Vertical Grip</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg bg-[#392828]/50 border-2 border-transparent" data-alt="Extended Mag attachment thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAcusZB6zZ1n63pKfUbF_ADp3p6xg_eWIUfG3WBU7GoSWGoqDU1tQKA3du5yM9b9TOCefVe8fufX6Si3CjhfW791CCwkgKlSnKC3gVNUrXriIuH4fUQNfobdyt1bcPillvgXvsCs5YU2VDM0VgFBReXlOKTKKwobVsLr6VdR4h8ON8PdHBbugcM9U0R4huwWhuRYemlppQqtnEfzlDZQGP2vsTRVsRIPCJt5j1fvOA0AeYurQoYqwNm9wm-vdbaexf2KwQXJZssGltf");'></div>
+<div>
+<p class="text-white text-base font-medium leading-normal">Magazine</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Extended Mag</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg bg-[#392828]/50 border-2 border-transparent" data-alt="Tactical Stock attachment thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWcvzxAXEq761oxsuVlDR6WVSk1gIznbnGoavwMD26k_MzDGXgwsgAbfnRDkpM10vhfiB23hkExwo9Q0-HAUutm_biHnxQmMOJoXRi1SDSKRQlGhLr529-1XcDDgpRmXbAmpwblYGDBBU47pgXJ9QB48DGGaKSceRuFqqbmsZqZI1c0iQxSw-qRzDPR2zEHnb5DYj-zwPtjlJmrjfh-eHaqnui7rqByGsLInnPll72UWjF26KEoYLlmyzbmg4A0TjK4JuPv_kfwuVY");'></div>
+<div>
+<p class="text-white text-base font-medium leading-normal">Stock</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Tactical Stock</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<div class="w-full bg-[#392828]/50 border-2 border-dashed border-[#543b3b] aspect-square rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[#b99d9d] text-4xl">add</span>
+</div>
+<div>
+<p class="text-white text-base font-medium leading-normal">Empty Slot</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Add Attachment</p>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="sticky bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-dark to-transparent">
+<button class="w-full h-14 bg-primary text-white font-bold text-lg rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">check_circle</span>
+                CONFIRM LOADOUT
+            </button>
+</div>
+</div>
+</body></html>

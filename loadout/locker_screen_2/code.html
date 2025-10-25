@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Armory Customization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#1111d4",
+                    "background-light": "#f6f6f8",
+                    "background-dark": "#101022",
+                    "rarity-common": "#9ca3af", // gray-400
+                    "rarity-rare": "#3b82f6", // blue-500
+                    "rarity-epic": "#a855f7", // purple-500
+                    "rarity-legendary": "#f97316" // orange-500
+                },
+                fontFamily: {
+                    "display": ["Space Grotesk", "sans-serif"]
+                },
+                borderRadius: {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<header class="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4 md:px-6">
+<h1 class="text-xl font-bold tracking-wider uppercase text-white">Character</h1>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 rounded-full bg-black/20 px-3 py-1">
+<span class="material-symbols-outlined text-xl text-cyan-400">diamond</span>
+<span class="font-bold text-sm">750</span>
+</div>
+<div class="flex items-center gap-2 rounded-full bg-black/20 px-3 py-1">
+<span class="material-symbols-outlined text-xl text-yellow-400">flare</span>
+<span class="font-bold text-sm">3,500</span>
+</div>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 flex-col md:flex-row overflow-hidden">
+<div class="flex flex-1 items-center justify-center p-4 bg-cover bg-center bg-no-repeat" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBuPBqXnoHa8jUDBvtr7OvHHZ6zlXtkBX3OKIVLGHlsKQeXlzLX6ACj6C4AKrt0nK2XZs2p4tW89L1HWmOkcjnIfR6aDjTdE4AjaiujiAq0-BhfGN0o3c9cOXKYHnrDG9JCZAgtdhQ5S5xR8UxYcPcw--rGETfREgJa5i_wYLQ4zvEr7A51-fZDn3IYkhYWlamOU0sSD2hfqroC4tHuEgL7fV1tDjOPWe7E8VL-J0qcG10hFHM83n3iSqvjaeayYE1dXHPpdMJ_bkf');">
+<div class="relative flex h-full w-full items-center justify-center">
+<img alt="3D render of the player's character wearing a Tactical Commando skin" class="max-h-[80vh] object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkgB7ExhFN9VFkv6xV4Ig9XnkBdyXJXhFmmxI2H77DUhij7MOAElnBoAD1tiLtX27r9FymEAWN8-HwWfksNMvo6Xq3bHFp2RvXJ87NgV34nOykk-RXiaS4A8ZgmjAIXJ91VxN8MCDlQXU_gfote-uSDNXc4WjaAb0Vy-K6VtWPPIZOmnN2i6efPZAFKXCXxdIE4D17h2x24iuMPBzcUyWnZ1YLRMJmz1Jv9ayGB7CLOHHO9nGulKlAHPSIAtnO7iWkc3JlrYQEZQFl"/>
+</div>
+</div>
+<aside class="flex w-full flex-col border-l border-white/10 bg-black/20 backdrop-blur-sm md:max-w-md lg:max-w-lg xl:max-w-xl">
+<div class="flex shrink-0 flex-col gap-4 p-4 pb-0">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-black/20 p-1">
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-gray-400 has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:shadow-[0_0_8px_rgba(17,17,212,0.5)]">
+<span class="truncate">Human-Themed</span>
+<input class="invisible w-0" name="theme-toggle" type="radio" value="Human"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-gray-400 has-[:checked]:bg-purple-600 has-[:checked]:text-white has-[:checked]:shadow-[0_0_8px_rgba(147,51,234,0.5)]">
+<span class="truncate">Alien-Themed</span>
+<input class="invisible w-0" name="theme-toggle" type="radio" value="Alien"/>
+</label>
+<label class="flex h-full grow cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-gray-400 has-[:checked]:bg-teal-500 has-[:checked]:text-white has-[:checked]:shadow-[0_0_8px_rgba(20,184,166,0.5)]">
+<span class="truncate">Emotes</span>
+<input checked="" class="invisible w-0" name="theme-toggle" type="radio" value="Emotes"/>
+</label>
+</div>
+<div class="flex border-b border-white/10 gap-2 overflow-x-auto">
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Avatar Skins</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Weapon Skins</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Gliders</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-teal-500 pb-3 pt-2 px-3 text-white" href="#">
+<p class="text-sm font-bold tracking-wider">Emotes</p>
+</a>
+<a class="flex shrink-0 flex-col items-center justify-center border-b-[3px] border-b-transparent pb-3 pt-2 px-3 text-gray-400 hover:text-white" href="#">
+<p class="text-sm font-bold tracking-wider">More</p>
+</a>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4">
+<div class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-rarity-epic bg-center bg-no-repeat aspect-square bg-cover shadow-[0_0_10px_rgba(168,85,247,0.5)]" data-alt="Galactic Groove emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZUUp3oXqjobDWvIraCaufV5Zo6OFuUSJc0aaOwRH-3fycNAq0YakJfOueAIwE2wIF9QOphITiq3h4Y8Z2Td-f_OHn2oPH5w7Mbht9i0-JBYAUhplKYXcFqjM_xNNY0U-kgeFkA8Nn23F4Qayaf39u0tmBfQsOivXz6UHP9DEcopJX_TlRt7HLKpP1camShmJfZhwwbnY7CjCWIHyo-_Kd7CdTs-Le-9WaofDxogV014XgomOKOHZFh_GaaFcbfTSI-fIsJq-pTe6Y");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">800</span>
+</div>
+<div class="absolute top-1 left-1 rounded-full bg-rarity-epic px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Epic</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-rarity-epic">Galactic Groove</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent hover:border-rarity-rare bg-center bg-no-repeat aspect-square bg-cover" data-alt="Holographic High-Five emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBbPL-BvceyHJxxuVa9TmgRlHkTpSRo2rk3fDwy-PCAByBdd_eR0DQa_l63LM1gyybKX07rUTTJIXPrWI-aTlUiUcovQO82Dh5kOvrWmA0pcfUC0Dt5WOBo_B6WeeBvdY9k0oNlvcnGq3YkaYenNN99nG-BYflXx1vVvkyUcea648dy55Sr04yjh6MQwSFVV0YPzqNF_MvlRVAwGjoyuGuaP18GRo9b7zWEKy7yNaDAjusSrk3VozK4QDhuvZnewRPEuCg_93oftTU5");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">500</span>
+</div>
+<div class="absolute top-1 left-1 rounded-full bg-rarity-rare px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Rare</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-rarity-rare">Holographic High-Five</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent hover:border-rarity-common bg-center bg-no-repeat aspect-square bg-cover" data-alt="Simple Salute emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAw5s38WAyE1xitwIrk2kify2g5-ORv_A07_2_8YsH9FvTrMUTSPz8QqkFLdPmNzALixThRagi0j7Zq78N2AExhzJeb7-q4hb5mEo_QZeyC6LtK6nTaIGQ5q3e1O9Qztez_BbySJ3IHBSIglUcm3lWpQ2x-qrwDm1y7Cg_cxv9uyPmzOhNcxpyfG957BjpnZOLn8eDM9VUAg4GaD6_S9SywOlWixP3YbPqszJX3ufWyNn2_uQGEw8JHWsqcrLK_w-FdKBTabqNGLg81");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">200</span>
+</div>
+<div class="absolute top-1 left-1 rounded-full bg-rarity-common px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Common</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-rarity-common">Simple Salute</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent hover:border-rarity-legendary bg-center bg-no-repeat aspect-square bg-cover" data-alt="Cosmic Conjurer emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCweSxmi1ye_gnZxK1t30nc2EcUPq3OHj6y5Re5A9KSIYw5bYatY8NHXKU1C8nfwIZNrwgCFnA_USQv5fOacCMVfFgxeaYEKMR4ybs-rQFix4EQTUWDQJIHz4Mrs9e7mSz1tQa2sAz2fW32An2btbvuDs7JBJY3Jy46-4haSbxgkF8GIzj32a51SLyX7cgFBhIYv5AWdR0RswVaxratwn453XdC0fN3wQ06-_rwU3Xw1-GA7qQxfSBcwnM6GkjFL2RMkMsUA-TBz8jW");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">1500</span>
+</div>
+<div class="absolute top-1 left-1 rounded-full bg-rarity-legendary px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Legendary</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-rarity-legendary">Cosmic Conjurer</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent hover:border-rarity-rare bg-center bg-no-repeat aspect-square bg-cover" data-alt="Alien Jig emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpYiVnjCxLMc_B00xfzei321unbBqTojRUjMwSY42jXVDuNgZBdGVMsRhrN3NXlCb_aeiv5MWpx-hqxGjXH5X0A7WrvvQH3qrwJpTBU6TG5Cs5K9r7KpWSVzO6ioVLTwPbapv54fLytK1A_v_vqqFjoFEwk8Y-zXjjcHezZFavRnMj3T5aC5w4wbz9OGRpYoE2J-o4GIjlK99Pl0GPSvtSBnCIAAlotpFCBoL2i5qUZuoa3_EncFbnOyrIXSp-EjfQCwrBydXP7OuW");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">500</span>
+</div>
+<div class="absolute top-1 left-1 rounded-full bg-rarity-rare px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Rare</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-rarity-rare">Alien Jig</p>
+</div>
+<div class="flex cursor-pointer flex-col gap-2 rounded-xl opacity-80 hover:opacity-100 transition-opacity">
+<div class="relative w-full overflow-hidden rounded-lg border-2 border-transparent hover:border-rarity-common bg-center bg-no-repeat aspect-square bg-cover" data-alt="Polite Wave emote" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDvmA8bakFpy74POEwmZ7L2DGXhqy1aaSPHBkmGIi44P_-kmOC8sWwW0I4SZgHJgQa45TSJGIlDcrd0GMQFgsZkyU8zmmBOLJsrPF18KY5ZtZ5A_qL2zfqDu1iRkOmO5yWe8JkZIYoJgwjAAZYbnPEcA8_V1dVz-sg2bpqzpOiNpz83aiLKO8ImT5eZreiEqVqTzPlp45s0ixvFLSTpFSW8TgVwSaMLo5GNxWHQclGmYo-4XHOKKwqx-_g2fQU4wJxjmaNKXLRA0F7F");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-1 right-1 flex items-center justify-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
+<span class="material-symbols-outlined text-sm text-yellow-400">flare</span>
+<span class="text-xs font-bold text-white">200</span>
+</div>
+<div class="absolute top-1 left-1 rounded-full bg-rarity-common px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Common</div>
+</div>
+<p class="text-sm font-semibold truncate text-center text-rarity-common">Polite Wave</p>
+</div>
+</div>
+</div>
+<div class="flex shrink-0 flex-col gap-3 border-t border-white/10 p-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-yellow-400 text-black text-base font-bold leading-normal tracking-wider uppercase shadow-[0_0_12px_rgba(250,204,21,0.4)] transition-transform hover:scale-[1.02]">
+<span class="truncate">Purchase Emote</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-wider uppercase transition-transform hover:scale-[1.02]">
+<span class="truncate">Equip Emote</span>
+</button>
+</div>
+</aside>
+</main>
+<nav class="flex shrink-0 gap-2 border-t border-white/10 bg-background-dark px-2 pb-3 pt-2 md:px-4">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">person</span>
+<p class="text-xs font-medium tracking-wider">Character</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">destruction</span>
+<p class="text-xs font-medium tracking-wider">Weapons</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">paragliding</span>
+<p class="text-xs font-medium tracking-wider">Glider</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-lg bg-primary/20 py-1 text-primary" href="#">
+<span class="material-symbols-outlined text-3xl">emoji_emotions</span>
+<p class="text-xs font-bold tracking-wider">Emotes</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-3xl">image</span>
+<p class="text-xs font-medium tracking-wider">Loading Screen</p>
+</a>
+</nav>
+</div>
+
+</body></html>

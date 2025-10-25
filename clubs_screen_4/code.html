@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clubs Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4A00E0",
+              "background-light": "#f6f6f8",
+              "background-dark": "#1A1C22",
+              "accent-cyan": "#00F2FE",
+              "accent-gold": "#FFD700",
+              "accent-red": "#E53935",
+              "surface-dark": "#282839",
+              "surface-light": "#e4e4e7"
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-zinc-900 dark:text-white">arrow_back</span>
+</div>
+<h1 class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Clubs</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-zinc-900 dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="pb-3 px-4">
+<div class="flex border-b border-zinc-200 dark:border-zinc-700 justify-between">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-zinc-900 dark:text-white pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Find a Club</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-zinc-500 dark:text-zinc-400 pb-[13px] pt-4 flex-1 relative" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">My Club</p>
+<span class="absolute top-2 right-4 flex h-4 w-4">
+<span class="relative inline-flex rounded-full h-4 w-4 bg-accent-red text-white items-center justify-center text-xs">2</span>
+</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-zinc-500 dark:text-zinc-400 pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Competitions</p>
+</a>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-zinc-500 dark:text-zinc-400 flex border-none bg-surface-light dark:bg-surface-dark items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-zinc-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-surface-light dark:bg-surface-dark focus:border-none h-full placeholder:text-zinc-500 dark:placeholder:text-zinc-400 px-4 pl-2 text-base font-normal leading-normal" placeholder="Search for a club" value=""/>
+</div>
+</label>
+</div>
+<!-- Chips / Filters -->
+<div class="flex gap-3 px-4 pb-3 overflow-x-auto scrollbar-hide">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-surface-light dark:bg-surface-dark px-3">
+<span class="material-symbols-outlined text-zinc-900 dark:text-white" style="font-size: 20px;">tune</span>
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">Filter</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-surface-light dark:bg-surface-dark px-3">
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">By Member Count</p>
+<span class="material-symbols-outlined text-zinc-900 dark:text-white" style="font-size: 20px;">arrow_drop_down</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-surface-light dark:bg-surface-dark px-3">
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">By Activity</p>
+<span class="material-symbols-outlined text-zinc-900 dark:text-white" style="font-size: 20px;">arrow_drop_down</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-surface-light dark:bg-surface-dark px-3">
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">By Language</p>
+<span class="material-symbols-outlined text-zinc-900 dark:text-white" style="font-size: 20px;">arrow_drop_down</span>
+</button>
+</div>
+<!-- Section Header -->
+<h2 class="text-zinc-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Recommended Clubs</h2>
+<!-- Club List -->
+<div class="flex flex-col gap-4 px-4 pb-4">
+<!-- Club Card Item 1 -->
+<div class="flex flex-col gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4">
+<div class="flex items-center gap-4">
+<img class="h-16 w-16 rounded-lg object-cover" data-alt="Cosmic nebula club banner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnQtshMdorxK16Y6z-lWMTJPq0Ep5pk8vf9NIO-MZi2l5RFImcDyIeChrQRXKUEieRCW4LMENUzZyeZMc6jVEgvfH5Gfsf0TbVrZ5KBQYaujan6RcKB0gDNFRk9MMtNLGyvayFEsPnSn5uk2Uw9v9rASdu4m1WeeFu_2qCbB69caaSyf15JQUcdYbJg3Uy1z-Rtss3UATmDJDI2wj5k_U3qA0Qg0PSMotgdXmZk7q4OBe9M3wo2hvbMUtJMZ5p8AxkCJqFGhrUWqnL"/>
+<div class="flex-1">
+<h3 class="text-zinc-900 dark:text-white font-bold text-lg">Cosmic Void [VOID]</h3>
+<p class="text-zinc-600 dark:text-zinc-400 text-sm">Exploring the darkest corners of the galaxy.</p>
+</div>
+<div class="flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">group</span>
+<span class="text-sm font-medium">45/50</span>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0">
+                    Join
+                </button>
+</div>
+<!-- Club Card Item 2 -->
+<div class="flex flex-col gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4">
+<div class="flex items-center gap-4">
+<img class="h-16 w-16 rounded-lg object-cover" data-alt="Cyberpunk city club banner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCskRQQdLJ-sP9xO_IM-Yh0RWWAMzQ82aAPdCf7DBFvB_krNYsk6WKwrIRuSiA3FplZQCkqwfvExsH2vmE99rB7tv8E0bEcVAms41AdVOuqzqCltfzDErEbaJ02NDfl9VQXZqSpseT8W5hEQByamYarldAoG0_0-8d4x_AgV6nmy50S8J-WJaVsm_S9eo6wQBMtgsswmaulLFci_ccCydWUrRyr-SAaum9TMfZN_kW8PQsfgKqU5STp-RbE4t5_WX03qHHyKkDQPv2r"/>
+<div class="flex-1">
+<h3 class="text-zinc-900 dark:text-white font-bold text-lg">Neon Dragons [ND]</h3>
+<p class="text-zinc-600 dark:text-zinc-400 text-sm">Dominating the neon-drenched battlegrounds.</p>
+</div>
+<div class="flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">group</span>
+<span class="text-sm font-medium">50/50</span>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary/30 text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0">
+                    Request to Join
+                </button>
+</div>
+<!-- Club Card Item 3 -->
+<div class="flex flex-col gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4">
+<div class="flex items-center gap-4">
+<img class="h-16 w-16 rounded-lg object-cover" data-alt="Golden artifact club banner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1_YmnmFu6837Q7uPnsqlPuoW29O5e-glDEGqdn2lc4yxLBtTfrtYwUd3Q9I712qRANqrx6tpWMCdWSWKTn_FWYVSwNSIG6Uj7UtxDYnvGYRgF57nSQSxM4FyLigE1Ab2PG-fgkFWjcwRDnr1Nlb9WcbWXDpm_lbN4wfmflGBR14GWPGHu05qptK3aL6if1dKMjVF0XlpQKmemWvPSzdqs525OsOUF8W4FHfg2yV_zuzV-8eeY4bptyqf53LJ6LcfTyqXsALyiLbjS"/>
+<div class="flex-1">
+<h3 class="text-zinc-900 dark:text-white font-bold text-lg">Gold Titans [GT]</h3>
+<p class="text-zinc-600 dark:text-zinc-400 text-sm">Competitive players aiming for the top.</p>
+</div>
+<div class="flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">group</span>
+<span class="text-sm font-medium">32/50</span>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0">
+                    Join
+                </button>
+</div>
+</div>
+<!-- Create Club CTA -->
+<div class="sticky bottom-0 bg-gradient-to-t from-background-dark via-background-dark to-transparent px-4 py-6">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-accent-cyan text-zinc-900 gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0">
+<span class="material-symbols-outlined">add_circle</span>
+                Create Your Own Club
+            </button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Stitch Game UI Demo</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00FFFF",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                        "surface-dark": "#1A1C22",
+                        "accent-cyan": "#00F2FE",
+                        "accent-gold": "#FFD700",
+                        "accent-red": "#E53935",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .bg-glass {
+            background-color: rgba(26, 29, 46, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .screen-container {
+            display: none;
+        }
+        .screen-container.active {
+            display: block;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display">
+    <div class="relative flex h-screen w-full flex-col overflow-hidden">
+        <!-- Navigation Header -->
+        <header class="bg-glass border-b border-white/10 p-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="flex size-12 shrink-0 items-center">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-primary/50" 
+                             style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJkS8z7jeEHVyiaGS3xQYMP1rZULwAP0h0Yao6hdgGekh8r3DLPyQEF5Tm1URWal40c-AOAwZ-ZBB-GGTpO5NIuvPdKPpNYnmNxjnyNOna8HdHc8x160PfpjPbxpvmnuNhLsI0Ixa4Pqv3XLz1ZA-yI1PyD3mbl7MQZL8ZuhcpbbNfkS156T7_4vv0CU6aV-ms31HHW6BsEiY4kYzJUmN9Hak8X_FSjAcbDf_0_mUF1sQ6tC4WOYMhrOQL6tO5yRrvXSNBUUsNbOsC");'></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-white text-xl font-bold leading-tight">Stitch Game UI Demo</h1>
+                        <p class="text-white/70 text-sm">Interactive UI Showcase</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 bg-glass px-3 py-1.5 rounded-full">
+                        <span class="material-symbols-outlined text-yellow-400">monetization_on</span>
+                        <p class="text-white text-base font-bold">Demo Mode</p>
+                    </div>
+                    <button onclick="toggleTheme()" class="text-white/70 hover:text-white transition-colors bg-glass p-2.5 rounded-full">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex overflow-hidden">
+            <!-- Sidebar Navigation -->
+            <nav class="w-80 bg-glass border-r border-white/10 p-4 overflow-y-auto">
+                <div class="space-y-2">
+                    <!-- Main Menu Section -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Main Menu</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('main-menu-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">home</span>
+                                <span class="text-white">Main Menu 1</span>
+                            </button>
+                            <button onclick="showScreen('main-menu-9')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">gamepad</span>
+                                <span class="text-white">Main Menu 9 (Game Hub)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Battle Pass Section -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Battle Pass</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('battle-pass-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">workspace_premium</span>
+                                <span class="text-white">Battle Pass 1</span>
+                            </button>
+                            <button onclick="showScreen('battle-pass-2')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">workspace_premium</span>
+                                <span class="text-white">Battle Pass 2</span>
+                            </button>
+                            <button onclick="showScreen('battle-pass-3')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">workspace_premium</span>
+                                <span class="text-white">Battle Pass 3</span>
+                            </button>
+                            <button onclick="showScreen('seasonal-event')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">auto_awesome</span>
+                                <span class="text-white">Seasonal Event Pass</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Social Features -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Social</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('clubs-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">groups</span>
+                                <span class="text-white">Clubs Screen 1</span>
+                            </button>
+                            <button onclick="showScreen('clubs-2')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">groups</span>
+                                <span class="text-white">Clubs Screen 2</span>
+                            </button>
+                            <button onclick="showScreen('friends-list')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">people</span>
+                                <span class="text-white">Friends List</span>
+                            </button>
+                            <button onclick="showScreen('club-leaderboards')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">leaderboard</span>
+                                <span class="text-white">Club Leaderboards</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shops -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Shops</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('item-shop-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">storefront</span>
+                                <span class="text-white">Item Shop 1</span>
+                            </button>
+                            <button onclick="showScreen('item-shop-2')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">storefront</span>
+                                <span class="text-white">Item Shop 2</span>
+                            </button>
+                            <button onclick="showScreen('coin-store')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">monetization_on</span>
+                                <span class="text-white">Coin Store</span>
+                            </button>
+                            <button onclick="showScreen('gem-store')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">diamond</span>
+                                <span class="text-white">Gem Store</span>
+                            </button>
+                            <button onclick="showScreen('pet-shop-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">pets</span>
+                                <span class="text-white">Pet Shop 1</span>
+                            </button>
+                            <button onclick="showScreen('pet-item-shop-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">inventory_2</span>
+                                <span class="text-white">Pet Item Shop 1</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gameplay -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Gameplay</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('gameplay-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">sports_esports</span>
+                                <span class="text-white">Gameplay Screen 1</span>
+                            </button>
+                            <button onclick="showScreen('gameplay-2')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">sports_esports</span>
+                                <span class="text-white">Gameplay Screen 2</span>
+                            </button>
+                            <button onclick="showScreen('communication-hub-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">chat</span>
+                                <span class="text-white">Communication Hub 1</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progression -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Progression</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('challenges')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">assignment</span>
+                                <span class="text-white">Challenges</span>
+                            </button>
+                            <button onclick="showScreen('daily-rewards')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">card_giftcard</span>
+                                <span class="text-white">Daily Rewards</span>
+                            </button>
+                            <button onclick="showScreen('daily-competitions')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">emoji_events</span>
+                                <span class="text-white">Daily Competitions</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Trading & Management -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Trading & Management</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('trading-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">swap_horiz</span>
+                                <span class="text-white">Player Trading 1</span>
+                            </button>
+                            <button onclick="showScreen('trading-2')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">swap_horiz</span>
+                                <span class="text-white">Player Trading 2</span>
+                            </button>
+                            <button onclick="showScreen('pet-management-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">pets</span>
+                                <span class="text-white">Pet Management 1</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Settings -->
+                    <div class="mb-6">
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-3">Settings</h3>
+                        <div class="space-y-1">
+                            <button onclick="showScreen('settings-1')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">settings</span>
+                                <span class="text-white">Settings 1</span>
+                            </button>
+                            <button onclick="showScreen('settings-2')" class="nav-item w-full text-left p-3 rounded-lg hover:bg-white/10 transition-colors">
+                                <span class="material-symbols-outlined text-primary mr-3">settings</span>
+                                <span class="text-white">Settings 2</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Screen Content Area -->
+            <div class="flex-1 overflow-hidden">
+                <div id="screen-container" class="h-full w-full">
+                    <!-- Screens will be loaded here dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Screen mapping
+        const screenMap = {
+            'main-menu-1': '../main_menu_1/code.html',
+            'main-menu-9': '../main_menu_9/code.html',
+            'battle-pass-1': '../battle_pass_progression_1/code.html',
+            'battle-pass-2': '../battle_pass_progression_2/code.html',
+            'battle-pass-3': '../battle_pass_progression_3/code.html',
+            'seasonal-event': '../seasonal_event_pass_screen/code.html',
+            'clubs-1': '../clubs_screen_1/code.html',
+            'clubs-2': '../clubs_screen_2/code.html',
+            'friends-list': '../friends_list_screen/code.html',
+            'club-leaderboards': '../club_leaderboards_screen/code.html',
+            'item-shop-1': '../item_shop_1/code.html',
+            'item-shop-2': '../item_shop_2/code.html',
+            'coin-store': '../coin_store/code.html',
+            'gem-store': '../gem_store/code.html',
+            'pet-shop-1': '../pet_shop_1/code.html',
+            'pet-item-shop-1': '../pet_item_shop_1/code.html',
+            'gameplay-1': '../gameplay_screen_1/code.html',
+            'gameplay-2': '../gameplay_screen_2/code.html',
+            'communication-hub-1': '../in-game_communication_hub_1/code.html',
+            'challenges': '../challenges_screen/code.html',
+            'daily-rewards': '../daily_rewards_screen/code.html',
+            'daily-competitions': '../daily_competitions_screen/code.html',
+            'trading-1': '../player-to-player_trading_screen_1/code.html',
+            'trading-2': '../player-to-player_trading_screen_2/code.html',
+            'pet-management-1': '../pet_management_screen_1/code.html',
+            'settings-1': '../settings_screen_1/code.html',
+            'settings-2': '../settings_screen_2/code.html'
+        };
+
+        let currentScreen = null;
+
+        function showScreen(screenId) {
+            const container = document.getElementById('screen-container');
+            const screenPath = screenMap[screenId];
+            
+            if (!screenPath) {
+                console.error('Screen not found:', screenId);
+                return;
+            }
+
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('bg-primary/20', 'text-primary');
+                item.classList.add('text-white');
+            });
+            
+            event.target.closest('.nav-item').classList.add('bg-primary/20', 'text-primary');
+            event.target.closest('.nav-item').classList.remove('text-white');
+
+            // Load screen content
+            fetch(screenPath)
+                .then(response => response.text())
+                .then(html => {
+                    // Extract body content
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const bodyContent = doc.body.innerHTML;
+                    
+                    container.innerHTML = bodyContent;
+                    container.classList.add('fade-in');
+                    
+                    // Remove fade-in class after animation
+                    setTimeout(() => {
+                        container.classList.remove('fade-in');
+                    }, 300);
+                })
+                .catch(error => {
+                    console.error('Error loading screen:', error);
+                    container.innerHTML = `
+                        <div class="flex items-center justify-center h-full">
+                            <div class="text-center">
+                                <span class="material-symbols-outlined text-6xl text-red-500 mb-4">error</span>
+                                <h2 class="text-white text-xl font-bold mb-2">Screen Not Found</h2>
+                                <p class="text-white/70">The requested screen could not be loaded.</p>
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // Initialize with first screen
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show main menu by default
+            setTimeout(() => {
+                const firstNavItem = document.querySelector('.nav-item');
+                if (firstNavItem) {
+                    firstNavItem.click();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

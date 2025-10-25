@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Friends List</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#00FFFF",
+            "background-light": "#f6f6f8",
+            "background-dark": "#1A1C28",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="flex size-12 shrink-0 items-center text-white">
+<span class="material-symbols-outlined text-2xl text-slate-300 dark:text-slate-400">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1">My Friends <span class="text-slate-400 dark:text-slate-500">(18/100)</span></h2>
+<button class="flex size-12 shrink-0 items-center justify-end text-white">
+<span class="material-symbols-outlined text-2xl text-primary">person_add</span>
+</button>
+</div>
+<!-- Tabs -->
+<div class="pb-3 sticky top-[68px] z-10 bg-background-light dark:bg-background-dark">
+<div class="flex border-b border-slate-200 dark:border-slate-700/80 px-4 justify-between">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary pb-[13px] pt-4 flex-1" href="#">
+<p class="text-primary text-sm font-bold leading-normal tracking-[0.015em]">Friends</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Requests</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-[13px] pt-4 flex-1" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Blocked</p>
+</a>
+</div>
+</div>
+<!-- Search & Filters -->
+<div class="flex flex-col gap-3 px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-400 dark:text-slate-500 flex border-none bg-slate-100 dark:bg-slate-800/60 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800/60 focus:border-none h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search friends..." value=""/>
+</div>
+</label>
+<div class="flex gap-2 overflow-x-auto pb-1">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 pl-4 pr-4">
+<p class="text-primary text-sm font-medium leading-normal">All</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800/60 pl-4 pr-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Online</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800/60 pl-4 pr-4">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal">Offline</p>
+</div>
+</div>
+</div>
+<!-- Friends List -->
+<div class="flex flex-col gap-4 px-4 pb-24">
+<!-- Online Section -->
+<div>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">Online (4)</h3>
+<div class="flex flex-col gap-3">
+<!-- Friend Item 1 -->
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 p-3">
+<div class="relative">
+<img class="size-12 rounded-full object-cover" data-alt="Female player avatar with blue hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXnI3fpD22ZBQpdbOkRzxc05OkC9yewM8toYHmt8qGxjUk5j5CppVKitlg5aMqQUXaSy2PUkdmAGrGM67417vwCGxiBQ2Oy_F6TPYIwQDBq0zpx_gPzvP62kTXYgOrzEdUgLS6EKJg3nrYD99ZdSkarZQ4h0OgqHJXTuv15kc1g0bUO2YdOfM69oEDI1fhVy7hid1XKqEZskwFHBpM6_L-MEs_QZGv93hecwYfd_4MiTBEurvGygI0FVenkk7tJTH2CSwCcPbsK9gA"/>
+<div class="absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-100 dark:border-slate-800/60 bg-[#39FF14]"></div>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white">CyberVixen</p>
+<p class="text-sm text-[#39FF14]">In Lobby</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">group_add</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">chat_bubble</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">more_vert</span></button>
+</div>
+</div>
+<!-- Friend Item 2 -->
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 p-3">
+<div class="relative">
+<img class="size-12 rounded-full object-cover" data-alt="Male player avatar with a beard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuCjDvrk3N1qq-oJGB6zhClis_rnhSK6mdtENpGsOYXrzRrbFDabTfrc_e8zHyPmuE3CqW-NOeE0HoxNoWzgUg5qIkv_Z6zj1NRrBybsrgwr7uowLJCrz0fertVGQtsgGWXwWPff7cUL2xsm4_q-3Q4iGjZM_-Hn_aysvLajev-USCWP8-6bfJkYv3rZB8P_oFkg2k50i7vOpJK3nubd9z9XHJYucIbWMPLM43FlJQJJMEvPXXegzG4FBHbLQa-XnRMQbzuNk8q0sZ"/>
+<div class="absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-100 dark:border-slate-800/60 bg-[#FFA500]"></div>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white">BlazeRunner</p>
+<p class="text-sm text-[#FFA500]">In a Match</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">group_add</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">chat_bubble</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">more_vert</span></button>
+</div>
+</div>
+<!-- Friend Item 3 -->
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 p-3">
+<div class="relative">
+<img class="size-12 rounded-full object-cover" data-alt="Female player avatar with dark hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-x4rEVq1KlxLzp00FlIjkp3vWNOLWexoyAW77324DRbmiCWk4m31zpx9aGEp9USXyBvmd-GbSMckO_IEHY5kWs0lYHCyGBDJ_XUkCzUXXeMPZcfsHMurRZ-G4q1ba2am4pQ_eqR4H3GWNuBTb3SU4l3wanBBsO5m_L0V5QD6BrTwwB_SfG7kC2GmQ26FumPAoZGUxl6vbarO8qCMmNMirP8Q0Kkk1h5r1DRsZACJnxcEWIemnyq_OF0w_XVA2y0saY9_KAj0oBcCq"/>
+<div class="absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-100 dark:border-slate-800/60 bg-[#39FF14]"></div>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white">NovaStorm</p>
+<p class="text-sm text-[#39FF14]">In Lobby</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">group_add</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">chat_bubble</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">more_vert</span></button>
+</div>
+</div>
+<!-- Friend Item 4 -->
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 p-3">
+<div class="relative">
+<img class="size-12 rounded-full object-cover" data-alt="Illustrated robot avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw8NIH2ioZEUvBzQC5myYnxul7jAzv3BqxUNW2WW5JL9c_5U0lE9oC4OY72gmpYi9mpkv_-LpzoXY8WXrQPHW9Dt2qbD6n2BjKCSUCEUotxsnuulGUr9UvsicUtJxqg7vVSb2Q33XZOclRyy4Sv2p01ReQO24BdXTm0M3Da2crejWZFo8cKh86teYSA-Y55Kt6dQggEgQmjiY6Z-Yj6gIJPFzqYM90FmVZTsFb_QLFjNx4Thllp55NKMytwioisBqvOM62PnRpW8SG"/>
+<div class="absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-100 dark:border-slate-800/60 bg-[#FFA500]"></div>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white">MechaMaverick</p>
+<p class="text-sm text-[#FFA500]">Playing Knockout</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">group_add</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">chat_bubble</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">more_vert</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Offline Section -->
+<div>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">Offline (14)</h3>
+<div class="flex flex-col gap-3">
+<!-- Friend Item 5 -->
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 p-3 opacity-60">
+<div class="relative">
+<img class="size-12 rounded-full object-cover grayscale" data-alt="Female player avatar with blonde hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtKOC7oec4D59CJ__2ZqBKViZej56KIk2s3o2kR8sFQdj4jIS9Z-TuBM3vA-RkZ-ROaosqlp5WtujfTV9c8DTcalkdENXiyW0_DWdwHiiIb7f1OS2qtUV8vVYajofKQkqzYgD2aRhtfJyA6edK29HF7eS8iioRklvBFePXVtv25XKv3CIB_l3Cw7eivmDtrmEwHb7zaaY5nZvv4MEut3JmtqCj0Bce2KUCNQ4M-OajMn4O2yZHwRgxKeptdv-vAMiIF1oi3yUz7OKR"/>
+<div class="absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-100 dark:border-slate-800/60 bg-slate-500"></div>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white">ShadowStrike</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Offline</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">chat_bubble</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">more_vert</span></button>
+</div>
+</div>
+<!-- Friend Item 6 -->
+<div class="flex items-center gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 p-3 opacity-60">
+<div class="relative">
+<img class="size-12 rounded-full object-cover grayscale" data-alt="Male player avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs7H8QclopyAZE7-b2Q2-VRYqRXscI3sD6ynM7u7IlQkneEhJHs_vWme0LL43-0aWSaMe0UtevqIE5hbLf5jDCPhXOLVccVifw97Y7SSduVFiH-RtCQNxHR9WZI1ae8fxHrrq1-lt998Rc1_6QdfJ0o18CTOePD69yytbps0QDeR-LCAIsKWWeFZvP55jzwsfEmUZhacD0F0w1Cu62WfpEUjluaBPSW9i2OFAi2Wk4j33uxw2T1_TBV0MaAwEdmFb2N2KHw_JfqPc8"/>
+<div class="absolute bottom-0 right-0 size-3 rounded-full border-2 border-slate-100 dark:border-slate-800/60 bg-slate-500"></div>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white">CosmicDrifter</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">Offline</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">chat_bubble</span></button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300"><span class="material-symbols-outlined text-xl">more_vert</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

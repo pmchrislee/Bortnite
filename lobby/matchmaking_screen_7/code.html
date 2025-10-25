@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Lobby</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1111d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-hidden">
+<div class="flex flex-col flex-1">
+<header class="flex items-center p-4 bg-background-light dark:bg-background-dark justify-between sticky top-0 z-10 border-b border-white/10">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User's avatar with a blue and purple gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0VSOUA7upuLnB-iAUpS7rmGqB8d0gqTvUB_jpG5DxJgGtWE-DabtriXoznI2O5vgwYBG3dgeVBSL232PX8zggr96ztFRB80z8-LTkqCcnYInkUsDy8jnb16C_Nz0G18DTrwkrg8EMmOsmq_Ap4y-l8R1Rpzb-HGpSjZiaJ6NbIxNc-C59DjIxX7sh-YREQRdL6O9KV242tT_dejidIBdU7mOWJwx9qlGG03giCz7oQwM1c4gsm5dbSQTMhhWkBjU9xXnCTrnSdiNx");'></div>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 ml-2">GalacticGamer</h2>
+<div class="flex items-center justify-end gap-2">
+<span class="material-symbols-outlined text-[#00F5D4]">currency_bitcoin</span>
+<p class="text-white text-base font-bold leading-normal tracking-[0.015em] shrink-0">1,250</p>
+<div class="w-2"></div>
+<p class="text-[#9d9db9] text-base font-bold leading-normal tracking-[0.015em] shrink-0">Level 78</p>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto">
+<div class="px-4 pt-4 pb-2">
+<p class="text-xs font-bold uppercase tracking-widest text-[#9d9db9] mb-3">Current Party</p>
+<div class="flex items-center justify-start gap-2">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-16" data-alt="GalacticGamer's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbNcRvagORDVC1JMtU7C1L3fL3qGXE9SJY6sfuzofEf1ZklWwwtqO2XIvdOBKPdOqOkK6HPBgjFF54qfovTmjbA3RbXwfZnVRmMYThpF3oCmzXeQ9JqRVyrJxW2maYiQxpgmcn2X4CzaDwMv7jKUVlZrEpsrYP1Mo0Mg9g77puQmWA-DxQSKR5b2JvDJqoeyM6intsJ6VC2DqMp-dG7jcLeaeM0e5fhb2Y47Il3-SO4MBNvDOlYybZ6usGBgZM1y3EkXtfPgwfKAYO");'></div>
+<div class="absolute -bottom-1 -right-1 bg-[#00F5D4] rounded-full p-1 flex items-center justify-center border-2 border-background-dark">
+<span class="material-symbols-outlined text-background-dark text-sm">check</span>
+</div>
+</div>
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-16" data-alt="CosmoRanger's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUdrtocwkHQXGbzzlSy8EynFJXiEU9f9y5fZy88ZZf02RM7KX--vAgYIn8D_V1DS_3LKY72xPMUXzxkJ6L2-KlN-zdf--MFaUs08edZW8Aq8cdFIlRO6oPBJDQt3-hDP0nl0ZrKGWGrRX34btUCs-taT4Ea0OAZyk58gMRygegl4Gy0j0pa3_kqliif_Sq8f2DVrP4HNSoyoNmP0cNKYPryZwhRUbTt0XIePDEcDNw9IvQ6Royg-xtIHNz_0FtyxxdxSLqkeP8J9dK");'></div>
+</div>
+<button class="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-[#4A4E69] bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[#9d9db9] text-3xl">add</span>
+</button>
+<button class="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-[#4A4E69] bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[#9d9db9] text-3xl">add</span>
+</button>
+</div>
+</div>
+<h1 class="text-white tracking-light text-[32px] font-bold leading-tight px-4 text-left pt-6 pb-3">Select Game Mode</h1>
+<div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch p-4 gap-4">
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl min-w-72 border-2 border-[#00F5D4] p-1 bg-gradient-to-t from-[#00f5d4]/20 to-transparent">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col" data-alt="A chaotic battlefield with explosions and spaceships" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCO6VAQIqcJg-0SbUkkxT4MbR2PcukiD3hFiVG04IwAeDX_Txdw4q1KpMNvyBSeC3EShUSEyXxD-21xJQ5ZcOYYe19Ns68921Pm6PB8EH2uHetrP6ZWRrbEGxosOPpxwAlgC6AJA1toDACcnQSF6aHyPmaIVENfjTfLz1-gp4hLwrnrQvKN7n-f_XRSpOqa9fcoHQqefTU7xWZih_vBXXAHBbGijKA4_4r259LkwYeKobPUC1MI_kbMbDLY6izmDPJSJrya3WHJid5E");'></div>
+<div class="px-2 pb-1">
+<p class="text-white text-lg font-bold leading-normal">Battle Royale</p>
+<p class="text-[#9d9db9] text-base font-normal leading-normal">Last player/team standing</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl min-w-72 border-2 border-transparent hover:border-white/20 transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col" data-alt="Close-up of a futuristic soldier aiming a weapon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBb-9FCOfitTMYXl5feajFbMXNjE-DVC27lqnzXNmHHljaQgfThcJJplQlToj-R6gbGAWm5Jlgbfh3Bq_aP6316gSwgzW6JbiHM51mPNBpYkTWtwIGcSd_FkRmAvVyy-BEl9H3Gob6Tdxv227K31ibhAV0LXWnPf9JjV3k7ZaM8NkUim1CXrQkH00xup_1NcOwXhk18oSfyl-gz8ShbTa0QtU_NnFr8zZO_Y_cKpDKOXGFLSz9B4AxJCTRv2iXORHG21WmvAsOEe2Mc");'></div>
+<div class="px-2 pb-1">
+<p class="text-white text-lg font-bold leading-normal">Knockout</p>
+<p class="text-[#9d9db9] text-base font-normal leading-normal">Elimination-based team mode</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl min-w-72 border-2 border-transparent hover:border-white/20 transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col" data-alt="Two teams facing off in a futuristic city" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBiuhQwFux0LZzCbwlT4dvliDOprHkD-3Llb9l-WPyxbMJYqRl2EAW9cxIh_BD9wEnJIYqPmCWxuxycygRCbpJad5bjPLl_K13tDDHidJamKwoQs4XjF5TiIOCg1Gs8svMa5QuCCZ6_zj9h6_sOLBWFE7dGCNbwZ6zjGvR5xErLc-Hm6ha0LIuxj5b1-EhIFfeyAVd6hKOsrHY4gyKCOIzS6yNXcp_Ed109Rx9vq6z5qiKhv1Cd3GkPsyZ61aP0JruwtR5AtJI21nAx");'></div>
+<div class="px-2 pb-1">
+<p class="text-white text-lg font-bold leading-normal">5v5 Team Battle</p>
+<p class="text-[#9d9db9] text-base font-normal leading-normal">Fast-paced objective combat</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl min-w-72 border-2 border-transparent hover:border-white/20 transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col" data-alt="Futuristic stadium with glowing goal posts and players racing" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEOih3ftzxvsqauqWT4-jWQqSfGKIFGiJ70CvvyKiYVpjy0v9wcZxzqDyc2G1SRXBfJhTwDOzbELFiY4lsda02wt9QDsAmG7jKXYKHWdgHVjh1iRNlJz2_ybnj7JHY8S61xjUaiMEUd722FZ1rsvLAauXizVkJOJksM8QD4Aw9fvALTkDj1rW2Q6BQGGvh9nI6JVSg6hJetBfUs_U8k84fhE2EuNRdsJWsyf99jeNIQsu61XLeHhF8pDOaX0-IW-Zu1HLx7dgsAZZf");'></div>
+<div class="px-2 pb-1">
+<p class="text-white text-lg font-bold leading-normal">Sports Arena</p>
+<p class="text-[#9d9db9] text-base font-normal leading-normal">Capture the Flag, Racing</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl min-w-72 border-2 border-transparent hover:border-white/20 transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col" data-alt="A fantastical landscape being built with glowing blocks" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBarG80be48Cv6c0uOG8IchR-mk8-KURez_yNrXXROTNn_9ggJZAyWXa7cnEs8rXO-GmmG5Vdh_lVtzM4sENGFvNmDR7ynSuwoegbBbnycG2T8TciLiKJRp1bXRrqBsXmJU9cG-4oZUTlkvTPCTlkEMXqA4LzA-Qv5VD4_tthQBicXL36Gl_4rxziY3m5Y_OpZP0WxV2tkJJwlVRHawVnQFgqfE9006k7t2jLwS5cfmNbM77NkrFcLw0rLqBfEJ_qVDn-5je71NKNli");'></div>
+<div class="px-2 pb-1">
+<p class="text-white text-lg font-bold leading-normal">Creative Mode</p>
+<p class="text-[#9d9db9] text-base font-normal leading-normal">Build your own world</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-40"></div>
+</div>
+<footer class="sticky bottom-0 bg-gradient-to-t from-background-dark via-background-dark to-transparent pt-8 pb-4">
+<div class="px-4 mb-4">
+<button class="w-full text-center bg-[#00F5D4] text-background-dark text-xl font-bold py-4 rounded-xl shadow-[0_0_20px_rgba(0,245,212,0.5)] hover:bg-white transition-colors">PLAY</button>
+</div>
+<div class="flex justify-around items-center border-t border-[#4A4E69] pt-2">
+<a class="flex flex-col items-center text-[#00F5D4]" href="#">
+<span class="material-symbols-outlined text-3xl">home</span>
+<span class="text-xs font-bold">Lobby</span>
+</a>
+<a class="flex flex-col items-center text-[#9d9db9]" href="#">
+<span class="material-symbols-outlined text-3xl">storefront</span>
+<span class="text-xs">Shop</span>
+</a>
+<a class="flex flex-col items-center text-[#9d9db9]" href="#">
+<span class="material-symbols-outlined text-3xl">shield</span>
+<span class="text-xs">Battle Pass</span>
+</a>
+<a class="flex flex-col items-center text-[#9d9db9]" href="#">
+<span class="material-symbols-outlined text-3xl">person</span>
+<span class="text-xs">Profile</span>
+</a>
+</div>
+</footer>
+</div>
+<div class="absolute inset-y-0 right-0 z-20 w-80 max-w-[90vw] bg-[#1a1a33] border-l border-white/10 flex flex-col shadow-2xl translate-x-full peer-checked:translate-x-0 transition-transform duration-300 ease-in-out" id="friends-panel">
+<header class="p-4 border-b border-white/10 flex items-center justify-between">
+<h3 class="text-white text-lg font-bold">Friends (3 online)</h3>
+<label class="cursor-pointer text-white/50 hover:text-white transition-colors" for="friends-toggle">
+<span class="material-symbols-outlined">close</span>
+</label>
+</header>
+<div class="flex-1 overflow-y-auto p-4 space-y-3">
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="VoidWalker's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCDln5h0wOqgrOjpP5T0gHHe0ThJf1AYxRBTdDWs-5TEYVEoPw-2lJjjWJiIoQpbCV0tP6hutDzVc7zzKbTBFdxPmTDm70iIOEIXOs4DqwHPHlMBNFrnR-uWD3bGcWJtVSevX3Ku3Y6Hp01j-si2rEgXi8YT15qW-1z1B0-y1DaOrt0C85DkIupmY43g5efnO9KdBGoRqK94DXsRpdVVf4SAQ6QEjAzCMz9BQujMQyHVAuYObVsFm18h4diBDeqUz-I511OljsvtR6C");'></div>
+<div class="absolute bottom-0 right-0 size-4 bg-[#00F5D4] rounded-full border-2 border-[#1a1a33]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white font-bold truncate">VoidWalker</p>
+<p class="text-xs text-[#9d9db9] truncate">Online - In Lobby</p>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#00F5D4] transition-colors"><span class="material-symbols-outlined !text-xl">person_add</span></button>
+<button class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white/70 transition-colors"><span class="material-symbols-outlined !text-xl">chat_bubble</span></button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="StarBreaker's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_c-6WHo7VGVBk_n2RztOpIdl1kTzADUvROjHTyFD8_IVnq69B6YXpUHF2aUB4FXoSlQ5GEsGMBgWwiPMeC8b7DOjJlZ1VQX3WmRTqwRXXpDFF8kx2m5ykSARm_K8MjassGcCxLAWGSCM1WJS4vB-xZISkJwsQa1S53oobetZqS64in8yA3412yWdvHpyMCqS-ET5YD8aGtoe8eaHdWOKJJmVmOJU4infXG6_Vg_h3TKSdRJfQUPy83regLnqZcW5rbaFtZlZ6QYIJ");'></div>
+<div class="absolute bottom-0 right-0 size-4 bg-[#F72585] rounded-full border-2 border-[#1a1a33]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white font-bold truncate">StarBreaker</p>
+<p class="text-xs text-[#9d9db9] truncate">In a Battle Royale Match</p>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white/70 transition-colors"><span class="material-symbols-outlined !text-xl">chat_bubble</span></button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Another friend's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDT77Kfx3OLjPJmO6huveru1O7VZPOD_gQ3z3vbOQXu3YNt3GQBlZYtB_t_T7xZschVHbfURyATrfcePMOtMXp87QG0jcqizdsgoB0fhuH7yEuCKzliwrEm1cxHvNMavRTmqX4T_e_TqFlvC470FAcEM-2FiiBhOaeu33Xf0eBk5b2kReMSVDsTkJyuTbhG9i0YLiL5rFVPtoWXshO-Q25sx9Uj5cLfse3zd_ijHRx0004unln0H_t04Shw36nX_jUj4nCvaZyOsKRS");'></div>
+<div class="absolute bottom-0 right-0 size-4 bg-[#00F5D4] rounded-full border-2 border-[#1a1a33]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white font-bold truncate">CosmicDrift</p>
+<p class="text-xs text-[#9d9db9] truncate">Online - In Creative Mode</p>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#00F5D4] transition-colors"><span class="material-symbols-outlined !text-xl">person_add</span></button>
+<button class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white/70 transition-colors"><span class="material-symbols-outlined !text-xl">chat_bubble</span></button>
+</div>
+</div>
+<div class="pt-2">
+<hr class="border-t border-white/10"/>
+</div>
+<p class="text-sm text-[#9d9db9] font-bold uppercase tracking-wider pt-2">Offline (2)</p>
+<div class="flex items-center gap-3 opacity-50">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Nebula's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDT77Kfx3OLjPJmO6huveru1O7VZPOD_gQ3z3vbOQXu3YNt3GQBlZYtB_t_T7xZschVHbfURyATrfcePMOtMXp87QG0jcqizdsgoB0fhuH7yEuCKzliwrEm1cxHvNMavRTmqX4T_e_TqFlvC470FAcEM-2FiiBhOaeu33Xf0eBk5b2kReMSVDsTkJyuTbhG9i0YLiL5rFVPtoWXshO-Q25sx9Uj5cLfse3zd_ijHRx0004unln0H_t04Shw36nX_jUj4nCvaZyOsKRS");'></div>
+<div class="absolute bottom-0 right-0 size-4 bg-[#4A4E69] rounded-full border-2 border-[#1a1a33]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white font-bold truncate">Nebula</p>
+<p class="text-xs text-[#9d9db9] truncate">Last online: 2 hours ago</p>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-50">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Another offline friend's avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbNcRvagORDVC1JMtU7C1L3fL3qGXE9SJY6sfuzofEf1ZklWwwtqO2XIvdOBKPdOqOkK6HPBgjFF54qfovTmjbA3RbXwfZnVRmMYThpF3oCmzXeQ9JqRVyrJxW2maYiQxpgmcn2X4CzaDwMv7jKUVlZrEpsrYP1Mo0Mg9g77puQmWA-DxQSKR5b2JvDJqoeyM6intsJ6VC2DqMp-dG7jcLeaeM0e5fhb2Y47Il3-SO4MBNvDOlYybZ6usGBgZM1y3EkXtfPgwfKAYO");'></div>
+<div class="absolute bottom-0 right-0 size-4 bg-[#4A4E69] rounded-full border-2 border-[#1a1a33]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-white font-bold truncate">CyberClaw</p>
+<p class="text-xs text-[#9d9db9] truncate">Last online: yesterday</p>
+</div>
+</div>
+</div>
+</div>
+<input class="hidden peer" id="friends-toggle" type="checkbox"/>
+<label class="fixed inset-0 bg-black/50 z-10 hidden peer-checked:block lg:hidden cursor-pointer" for="friends-toggle"></label>
+<label class="fixed bottom-28 right-4 z-30 peer-checked:hidden cursor-pointer bg-primary p-4 rounded-full shadow-lg text-white hover:bg-blue-800 transition-all" for="friends-toggle">
+<span class="material-symbols-outlined">group</span>
+</label>
+</div>
+
+</body></html>

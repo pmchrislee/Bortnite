@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Multiplayer Lobby</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#d41111",
+            "background-light": "#f8f6f6",
+            "background-dark": "#221010",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 pb-2 justify-between backdrop-blur-sm">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary" data-alt="Player profile picture with a red border" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdHn_y3XHitrGNRLqxfM0AOjqWNu9sZ0Bxk9lHzI_qK9a0AUBD_A5VNSts_AFfZoQsNJry-rjdhr623b7KpWR6VjrCLjbru8b4IoldRa_pH-xciqJf89e-LW7Hw0by_NIAtoWzeaVMSq-WgA967d80JMDNkrF-bxMLiow5-kgP88zLSfZhfJzqBavLSAiYIi8sJvep2mp_1ik622INFiMmv_ghacMIuejonqDQjGD6C7KaakxhpU9MWG9OfI8-eX_lfQ2K0aaUathV");'></div>
+</div>
+<div class="flex flex-col items-center flex-1">
+<h1 class="text-black dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Multiplayer</h1>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-amber-400" style="font-size: 16px;">monetization_on</span>
+<span class="text-amber-400 text-sm font-medium">1,250</span>
+</div>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-black dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-grow pb-32">
+<!-- Button Group -->
+<div class="flex justify-stretch">
+<div class="flex flex-1 gap-3 flex-wrap px-4 py-3 justify-between">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] flex-1">
+<span class="truncate">Quick Play</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-black/20 dark:bg-white/10 text-black dark:text-white text-base font-bold leading-normal tracking-[0.015em] flex-1">
+<span class="truncate">Create Game</span>
+</button>
+</div>
+</div>
+<!-- Game Mode Chips -->
+<div class="flex gap-3 px-4 py-3 overflow-x-auto">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 pl-3 pr-3 text-primary ring-1 ring-primary">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">apps</span>
+<p class="text-sm font-bold leading-normal">All Modes</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-black/10 dark:bg-white/10 pl-3 pr-3">
+<span class="material-symbols-outlined text-black dark:text-white/70" style="font-size: 20px;">groups</span>
+<p class="text-black dark:text-white/70 text-sm font-medium leading-normal">Team Deathmatch</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-black/10 dark:bg-white/10 pl-3 pr-3">
+<span class="material-symbols-outlined text-black dark:text-white/70" style="font-size: 20px;">person</span>
+<p class="text-black dark:text-white/70 text-sm font-medium leading-normal">Free-for-All</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-black/10 dark:bg-white/10 pl-3 pr-3">
+<span class="material-symbols-outlined text-black dark:text-white/70" style="font-size: 20px;">flag</span>
+<p class="text-black dark:text-white/70 text-sm font-medium leading-normal">Domination</p>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-black/60 dark:text-white/60 flex border-none bg-black/10 dark:bg-white/10 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-black dark:text-white focus:outline-0 focus:ring-0 border-none bg-black/10 dark:bg-white/10 focus:border-none h-full placeholder:text-black/60 dark:placeholder:text-white/60 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search by lobby name" value=""/>
+</div>
+</label>
+</div>
+<!-- Section Header -->
+<h3 class="text-black dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Available Lobbies (12)</h3>
+<!-- Lobby List -->
+<div class="flex flex-col gap-3 px-4">
+<!-- Lobby Card 1 -->
+<div class="flex flex-col gap-4 rounded-xl bg-black/10 dark:bg-white/10 p-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded-lg bg-cover bg-center" data-location="Desert environment" style="background-image: url('https://placeholder.pics/svg/300')"></div>
+<div class="flex flex-col">
+<p class="text-black dark:text-white font-bold">Alpha Team TDM</p>
+<p class="text-black/70 dark:text-white/70 text-sm">Team Deathmatch on 'Rust'</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="material-symbols-outlined text-green-500">signal_cellular_4_bar</span>
+<p class="text-black/70 dark:text-white/70 text-xs font-bold">10/12</p>
+</div>
+</div>
+<button class="w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span>Join</span>
+</button>
+</div>
+<!-- Lobby Card 2 -->
+<div class="flex flex-col gap-4 rounded-xl bg-black/10 dark:bg-white/10 p-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded-lg bg-cover bg-center" data-location="Shipping yard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_sxA9cTwn-Xee1mx7xqyeLUeQGxlOVnc2cvZXwYq1f-rd53l4SQj8yf9r8tGm3aqQHeioXVzb36ZZJLhPc3Vso9iKo91igxy7LM28FqD238RUZ1-plTTqrR7qpeWIsF3CZGCgHluoPu4FLFqMBgZ0XvyQyhhzeAgomvLjFtbYSAwuD8mUGN_pIMNkA9nQjEm05bFAezK5mWwLuAwE_Td27GrCxV6PhVpLBqBQUufa3xdHQdSF3fSRGAkhCsaqh0yl30ossLWFy6Qg')"></div>
+<div class="flex flex-col">
+<p class="text-black dark:text-white font-bold">Carnage FFA</p>
+<p class="text-black/70 dark:text-white/70 text-sm">Free-for-All on 'Shipment'</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="material-symbols-outlined text-green-500">signal_cellular_4_bar</span>
+<p class="text-black/70 dark:text-white/70 text-xs font-bold">6/8</p>
+</div>
+</div>
+<button class="w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span>Join</span>
+</button>
+</div>
+<!-- Lobby Card 3 -->
+<div class="flex flex-col gap-4 rounded-xl bg-black/10 dark:bg-white/10 p-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded-lg bg-cover bg-center" data-location="Nuclear facility" style="background-image: url('https://placeholder.pics/svg/300')"></div>
+<div class="flex flex-col">
+<p class="text-black dark:text-white font-bold">Point Holders</p>
+<p class="text-black/70 dark:text-white/70 text-sm">Domination on 'Nuketown'</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="material-symbols-outlined text-yellow-500">signal_cellular_3_bar</span>
+<p class="text-black/70 dark:text-white/70 text-xs font-bold">11/12</p>
+</div>
+</div>
+<button class="w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span>Join</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Party Widget -->
+<footer class="fixed bottom-0 left-0 right-0 z-10 bg-background-light/80 dark:bg-background-dark/80 p-4 backdrop-blur-sm border-t border-black/10 dark:border-white/10">
+<div class="flex items-center justify-between">
+<div class="flex items-center -space-x-4">
+<div class="size-10 rounded-full bg-cover bg-center ring-2 ring-primary dark:ring-primary" data-alt="User's avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUwBi7MwonBMzWzHRxTsRjjMfAAE5HtTX_Aw6AWNp4EQXYeVKZzCET5K00VVs2W4fAc9LENexFJzHwRigXG2OMC35F2e7WNQJSPg_T6ewNCC-f3-EuoLL0H5n48y0X6_mS0kI5ShyTXf7Xx2BZIFli1L-qLqZR2qxHmv4g88RYY-r8mPOnAIKVa8JwV43Iwi80vvIEnAELUHGikZy-9nZmbgqMtFxn2Zi0jwPsPjB5xHwh6-kPCtnYZVSolBE1pUMQFU4brwKFS86N')"></div>
+<div class="size-10 rounded-full bg-cover bg-center ring-2 ring-background-light dark:ring-background-dark" data-alt="Friend's avatar 1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCL_NFAibTWpL7ecp1V2MpIZ8Ha3caa__PLTOxj38VE3Vnjgtg9ctY5qAG5jt9ib5RFZTmuHV4N--zStUcT2aZad3VHqM0Yu4WYstpxkYFl3hvKJKBEzUlZCcd2sOQdH15cBSKOoU5nPVKBLRmAzj80FvznCW5HZd6FRV5LEfunV-4V_DoP-uMFrX7moRbmtivk8jc-_l_VTpPWpcfJ-K-8HjTwiUtYXCdVWiCg6n_kmTllg71pA45pgB9YFegEnyUBDNLhs-n5BDdL')"></div>
+<div class="size-10 rounded-full bg-cover bg-center ring-2 ring-background-light dark:ring-background-dark" data-alt="Friend's avatar 2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAlR7SmfQauuekOwXQWLb9Qe5Hx-Gcm4bMaZnjWJV2Suxuv8UrlYep_B29gtD-AE7MlVRZXo17Ka3Cj3p4lUMs8qDmEywVBH4Cz3A3-JEQVmAwmESZdso3rrcnmGFlnsjjHrADthgwib_IZv07RQ2Kg49BLlJVDls5oWN70fZ9TQorjmO_QCpIzAf15YT-x3J_GNkTRKpzUtDXAC5qHYRVGNkjwJAssxKvlfpg5LiICxjQVKP778WTKP2h9xoB2h33krevFq0St6eyf')"></div>
+</div>
+<button class="flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined" style="font-size: 20px;">add_circle</span>
+<span class="font-bold text-sm">Invite Friends</span>
+</button>
+</div>
+</footer>
+</div>
+</body></html>

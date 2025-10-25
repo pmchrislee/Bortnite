@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Club Leaderboards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1111d4",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101022",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 sticky top-0 z-10 border-b border-white/10">
+<button class="text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 active:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-slate-100 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Club Leaderboards</h1>
+<div class="size-10 shrink-0"></div> <!-- Spacer -->
+</div>
+<!-- Segmented Buttons -->
+<div class="flex px-4 py-3 bg-background-light dark:bg-background-dark">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800/50 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-primary has-[:checked]:shadow-[0_0_12px_rgba(17,17,212,0.5)] has-[:checked]:text-white text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal transition-all">
+<span class="truncate">Weekly Power</span>
+<input checked="" class="invisible w-0" name="leaderboard-filter" type="radio" value="Weekly Power"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-primary has-[:checked]:shadow-[0_0_12px_rgba(17,17,212,0.5)] has-[:checked]:text-white text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal transition-all">
+<span class="truncate">All-Time</span>
+<input class="invisible w-0" name="leaderboard-filter" type="radio" value="All-Time"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-primary has-[:checked]:shadow-[0_0_12px_rgba(17,17,212,0.5)] has-[:checked]:text-white text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal transition-all">
+<span class="truncate">Current Event</span>
+<input class="invisible w-0" name="leaderboard-filter" type="radio" value="Current Event"/>
+</label>
+</div>
+</div>
+<!-- Timer -->
+<div class="px-4 pb-2">
+<p class="text-center text-sm text-slate-400 dark:text-slate-500 font-medium mb-2">Season Ends In</p>
+<div class="flex gap-3">
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-12 grow items-center justify-center rounded-lg px-3 bg-slate-200 dark:bg-slate-800/50"><p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">6</p></div>
+<div class="flex items-center justify-center"><p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Days</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-12 grow items-center justify-center rounded-lg px-3 bg-slate-200 dark:bg-slate-800/50"><p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">15</p></div>
+<div class="flex items-center justify-center"><p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Hours</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-12 grow items-center justify-center rounded-lg px-3 bg-slate-200 dark:bg-slate-800/50"><p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">45</p></div>
+<div class="flex items-center justify-center"><p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Minutes</p></div>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-12 grow items-center justify-center rounded-lg px-3 bg-slate-200 dark:bg-slate-800/50"><p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">22</p></div>
+<div class="flex items-center justify-center"><p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Seconds</p></div>
+</div>
+</div>
+</div>
+<!-- Leaderboard List -->
+<div class="flex flex-col gap-px pt-4 pb-24">
+<!-- Top 3 Styling -->
+<div class="flex items-center gap-4 bg-transparent px-4 min-h-[72px] py-2 justify-between rounded-xl mx-2 border-2 border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.3)] my-2">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14" data-alt="Golden club banner for Void Strikers" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD09TlKYOKZyrt2NnGa9bC0Iyye1ni8oozbvsYQkLaJV9WrKZRLpONj1yHprOLCAnX9-LcAPyVm1lQHDgaXGDE_aZ5K8RLDVynddantttOT6yNhLGnwh6c3_ZbCNkOuWncs5CTgZqNA16Y1mwcIf33TuZ0_7XaK7SmVZNDce0z5aDrJ0MhbMYI15cdBw3D91HWekF4kfdt0x-3po3cTaMPIT8WN31GTygVe2N-4K43Fbo5vFHjaWHFpn7Qn0Z2bHKYZj1j_AX2SdnR6");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-amber-300 text-base font-bold leading-normal line-clamp-1">1. Void Strikers [VOID]</p>
+<p class="text-slate-300 dark:text-slate-400 text-sm font-normal leading-normal line-clamp-2">9,540,210 Points</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-2"><span class="material-symbols-outlined text-amber-400">workspace_premium</span><p class="text-slate-200 dark:text-white text-base font-normal leading-normal">28/30</p></div>
+</div>
+<div class="flex items-center gap-4 bg-transparent px-4 min-h-[72px] py-2 justify-between rounded-xl mx-2 border-2 border-slate-300 shadow-[0_0_20px_rgba(203,213,225,0.3)] my-2">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14" data-alt="Silver club banner for Celestial Guardians" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADbQv5KnaCevbrHjwCVKGx7nH9YWTImf1g1dFiVkFB6LcaVJdV5MT1sPYW_xSy6cBXsC8Deu79KfPFt8PMEJcaxncfXMfvb2uOBfXQVhT-fSyx9i1pOP3YZWYm04NtwOFipJ4VPwb8OjgEr_cPwLvmGzQuQkr72exm4p1usJlRd4Iff-lTfh_RytH_16Z6bnb15pUGdjUpPiqJIqx-B830YMnOWBOkVMWLtiE77UFR8ZPfI4xVAr_Q2sKXnbFm22wPfVoH0Ue2tH8t");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-200 text-base font-bold leading-normal line-clamp-1">2. Celestial Guardians [CELE]</p>
+<p class="text-slate-300 dark:text-slate-400 text-sm font-normal leading-normal line-clamp-2">8,990,500 Points</p>
+</div>
+</div>
+<div class="shrink-0"><p class="text-slate-200 dark:text-white text-base font-normal leading-normal">30/30</p></div>
+</div>
+<div class="flex items-center gap-4 bg-transparent px-4 min-h-[72px] py-2 justify-between rounded-xl mx-2 border-2 border-amber-600 shadow-[0_0_20px_rgba(202,138,4,0.3)] my-2">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14" data-alt="Bronze club banner for Nebula Nomads" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxII2o0qp9UtCg1jjMkZU5yGaTBKR5y5Fcnpmm-h3I0wajE_U6ifKFreRsAhwHdCJEGHp5giy2ded-QVEMfWBI5ctskxCHErrUaJFnNfPwAKXfHKUXUYbfaiRGoBSCSww05jlRj-TlsJ3yCyiJgveXN4UsQ6dGwvs5WU_XEDfnE2h1RGLP7043aUKjE8tuCiw-D6eM9Kq3zGinXxKWaK7NnD4GZgLuKY8rM3Tiy67e3vzrYrJPht5ow55P679zO--9dJp8BSIPo4JA");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-amber-500 text-base font-bold leading-normal line-clamp-1">3. Nebula Nomads [NMD]</p>
+<p class="text-slate-300 dark:text-slate-400 text-sm font-normal leading-normal line-clamp-2">8,750,110 Points</p>
+</div>
+</div>
+<div class="shrink-0"><p class="text-slate-200 dark:text-white text-base font-normal leading-normal">30/30</p></div>
+</div>
+<!-- Other ranks -->
+<div class="flex items-center gap-4 bg-slate-200/5 dark:bg-slate-800/20 px-4 min-h-[72px] py-2 justify-between border-b border-t border-white/5">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14" data-alt="Club banner with abstract blue and purple shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDmHBPUn8WUJOALDYLna_lDpJpnSjQGAFaBfFz76oje7-4lSB_Ycjrza14bJLNjUwg9dPDEL23mnxCprrNUNrQ0DvpQzg3J1NcYu6PxDQyil16E-4Vzk7Y0QeV968vpKZPZMs-hT7QP2j32jEQLqPq9Y8jbHb1WxNjhUJ3hd1QbtoNElJ0ORZbcOWo2ZkpIecADQA0RhOOqWD4bQNWpVrg3sF2rhHDw0UaOJnwZm-EPxqMSFDvtRaXnYEp5TLSyVmIbsdDILRSND7xq");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-200 dark:text-white text-base font-medium leading-normal line-clamp-1">4. Starborne Syndicate [STAR]</p>
+<p class="text-slate-400 dark:text-slate-500 text-sm font-normal leading-normal line-clamp-2">8,500,000 Points</p>
+</div>
+</div>
+<div class="shrink-0"><p class="text-slate-200 dark:text-white text-base font-normal leading-normal">25/30</p></div>
+</div>
+<div class="flex items-center gap-4 bg-slate-200/5 dark:bg-slate-800/20 px-4 min-h-[72px] py-2 justify-between border-b border-white/5">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14" data-alt="Club banner with a dark cosmic background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwnZIgLpEgf-LywfZJVJ12d81h3ZWZE6K_j4DFBQzbi99EKqrVenXIdXaPuaJ_8NtyK-4itfvktStq-_f0q0ss8rORnLhZOXuBVUjoj5qjSuwLFVzDMX7z-Des3DXYzyM7QxrFELewnCW_RYcfsZqoIWPb8amHj0-a5onBlhyjBwok-SJa44RkFpKm2Gpo9B33sbJbxePnzsFI9PwPX_VGDx7ydNbN2IESHZOSfil5mLGBrbjdTGKjD5uoiOR3k0u2Z3NDNtdK6dyY");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-200 dark:text-white text-base font-medium leading-normal line-clamp-1">5. Quantum Questers [QQ]</p>
+<p class="text-slate-400 dark:text-slate-500 text-sm font-normal leading-normal line-clamp-2">8,234,880 Points</p>
+</div>
+</div>
+<div class="shrink-0"><p class="text-slate-200 dark:text-white text-base font-normal leading-normal">29/30</p></div>
+</div>
+<div class="flex items-center gap-4 bg-slate-200/5 dark:bg-slate-800/20 px-4 min-h-[72px] py-2 justify-between border-b border-white/5">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14" data-alt="Club banner with green and black tech pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCkXJHAn7HK5UP0Vu59cruTT8OYBiacp6on7jradkWZ3e3KUQ4etd8awVa8TqX_FT30N-Qxkq3fpoW8h3gILhA5_YDT1X-Vidjr2SPNQZgDjCVk1SPDCDAFU3OGurlbkwI1Et8ExfF247Ry49hvZHbpGZ8JH8fZM84RjNp-58aAcg4rciwaKDx-XL01_PmLOZrA8pM6eTok4M1hyEdtYbHi-HIoWO-A2KTTVvfs56fOrZ4si4O1bmYdoKJ6rvuy0mXaXLqtSpTzIZnJ");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-slate-200 dark:text-white text-base font-medium leading-normal line-clamp-1">6. Solar Flare Squad [SFS]</p>
+<p class="text-slate-400 dark:text-slate-500 text-sm font-normal leading-normal line-clamp-2">7,999,120 Points</p>
+</div>
+</div>
+<div class="shrink-0"><p class="text-slate-200 dark:text-white text-base font-normal leading-normal">30/30</p></div>
+</div>
+</div>
+<!-- Player's Club Highlight Bar -->
+<div class="fixed bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-background-dark to-transparent">
+<div class="flex items-center gap-4 bg-primary/20 backdrop-blur-sm px-4 min-h-[72px] py-2 justify-between rounded-xl border border-primary shadow-[0_0_20px_rgba(17,17,212,0.4)]">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-14" data-alt="Player's club banner with vibrant colors" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvDxat4MvtVJkLUoIdk17zTf2ywl-G-iZFp6bHqKQ3LH2pG2L6X8q0pkWhC14sO_5jGm9rsmOH78SEtuwf4HkIv4WHGSni73IDBOzHzV4gxgzTDf0J2QncK2_PDjIImejbWeRR2p02aiIHddnB8zojt9gce9T6JWxP1GisaSNpC92JVDL3ERB8ncA5qxWjJaJZZPiGK6CqBgh1mkE0g-6C0OQv_3sWumgeIMeSVSgTqeC8p61mtMgjuExZuUDlNJTa59RU8kIHjkGF");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-cyan-300 text-sm font-bold leading-normal">Your Rank: #125</p>
+<p class="text-slate-100 dark:text-white text-base font-medium leading-normal line-clamp-1">Cosmic Crusaders [CC]</p>
+<p class="text-slate-300 dark:text-slate-400 text-sm font-normal leading-normal line-clamp-2">3,120,450 Points</p>
+</div>
+</div>
+<div class="shrink-0"><p class="text-slate-200 dark:text-white text-base font-normal leading-normal">27/30</p></div>
+</div>
+</div>
+</div>
+</body></html>
